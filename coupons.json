@@ -1,0 +1,5 @@
+{
+  "coupons": [
+    { "hash": "5c36ebe7668224e66a4e8fcfdfaea0e79f29ff65155b7134397c4f054aa52473", "group": "test1", "title": "시험 쿠폰", "body": "원격 쿠폰 시험용 보석 100개입니다.", "gems": 100, "until": "2026-12-31" }
+  ]
+}
