@@ -9,6 +9,8 @@
     {"hash": "6afb45f4615cab6936c2066fe801f8d67529637e2fc23635a97c588ad4b84521", "group": "myth_06", "title": "신화 영웅 몽환비", "body": "신화 영웅 몽환비를 보내 드립니다.", "hero": "hero_06"},
     {"hash": "f7ac318c049bf82f8f253b9cc9bf0ab6efc067f67f654ad1d34aa50e60d991b6", "group": "myth_07", "title": "신화 영웅 청죽란", "body": "신화 영웅 청죽란을 보내 드립니다.", "hero": "hero_07"},
     {"hash": "ee78c309ff7afbb2289ac3ecdb01935fa0c6f4e200f61b7bf420c60c4760fb30", "group": "myth_08", "title": "신화 영웅 백광희", "body": "신화 영웅 백광희를 보내 드립니다.", "hero": "hero_08"},
-    {"hash": "2240e49ae7b8245ff196f10c90ae9e6b215d44fd6e2a2d7ca4327f3f2479e86d", "group": "myth_09", "title": "신화 영웅 야월영", "body": "신화 영웅 야월영을 보내 드립니다.", "hero": "hero_09"}
+    {"hash": "2240e49ae7b8245ff196f10c90ae9e6b215d44fd6e2a2d7ca4327f3f2479e86d", "group": "myth_09", "title": "신화 영웅 야월영", "body": "신화 영웅 야월영을 보내 드립니다.", "hero": "hero_09"},
+    {"hash": "d38e06aa1b7b5b87f39290d053a8bebf11bf1b98eb92cc4afb08ec0ed68d2db5", "group": "open_1", "title": "출시 기념 증표", "body": "현원대륙 출시를 기념해 영웅 섬영과 선물을 보내 드립니다.", "hero": "unit_g03_11", "tickets": 100, "gold": 500000},
+    {"hash": "d2866c2f293b299cdc494653640ea40cdf7a8d26e05861828b793459219982b2", "group": "open_2", "title": "협객 입문 증표", "body": "강호에 첫발을 디딘 협객께 드리는 선물입니다.", "tk": [0, 300, 300], "yc": 50000, "scrolls": 200, "stones": 50, "gold": 1000000}
   ]
 }
