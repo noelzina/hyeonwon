@@ -229,6 +229,7 @@ h2{font:400 30px/1.35 var(--head);letter-spacing:.01em}
 .stage{position:relative;aspect-ratio:1/1;background-size:cover;background-position:center;overflow:hidden}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--bg))}
 .stage img{position:absolute;left:50%;top:4%;height:150%;max-width:none;transform:translateX(-50%);animation:rise .6s ease}
+.stage img.aw{top:3%;height:82%;max-width:96%;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
 @keyframes rise{from{opacity:0;transform:translate(-50%,5%)}}
 .flip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;display:flex;background:rgba(13,12,11,.8);border:1px solid var(--line2);border-radius:99px;padding:3px;white-space:nowrap}
 .flip button{padding:6px 16px;border-radius:99px;font-size:14px;color:var(--dim)}
@@ -334,6 +335,13 @@ body{background:url(img/hanji.webp) 0 0/360px auto,var(--bg);box-shadow:0 0 60px
 .sheet .in,.sheet-in,#sheetIn{background:url(img/hanji.webp) 0 0/360px auto,var(--bg)}
 .ties .k.close{border-color:rgba(61,127,75,.45)}.ties .k.clash{border-color:rgba(184,54,31,.45)}
 .ult{color:var(--tx)}
+
+/* 카우보이샷: 그림을 자르지 않고 통째로 */
+.pc .pic img{left:0;top:5%;width:100%;height:95%;object-fit:contain;object-position:50% 100%;transform:none!important;transform-origin:50% 100%}
+.pc:hover .pic img{transform:scale(1.03)!important}
+.stage{aspect-ratio:4/5}
+.stage img,.stage img.aw{left:0;top:4%;width:100%;height:96%;max-width:none;object-fit:contain;object-position:50% 100%;transform:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.sheet .x{float:none;display:grid;place-items:center;margin:10px 12px -52px auto;color:#f4efe3;background:rgba(20,15,10,.7)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -635,7 +643,7 @@ function open(id){
   if(p.ties&&p.ties.length){h+='<h4>인연</h4><ul class="ties">'+p.ties.map(function(t){var o=P[t[0]];return '<li data-p="'+t[0]+'"><span class="pair"><img src="'+o.img+'" alt=""></span><div><span class="nm">'+esc(o.name)+'</span><span class="k '+t[1]+'">'+(t[1]==='close'?'가까움':'부딪침')+'</span><p>'+esc(t[2])+'</p></div></li>'}).join('')+'</ul>'}
   h+='</div>';
   box.innerHTML=h;box.scrollTop=0;sheet.classList.add('on');sheet.setAttribute('aria-hidden','false');document.body.classList.add('lock');
-  var fl=$('.flip',box);if(fl)fl.onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('.flip button',box).forEach(function(x){x.classList.toggle('on',x===b)});var im=$('#stImg',box),n=im.cloneNode();n.src=b.dataset.v==='a'?p.imgAw:p.img;im.replaceWith(n)};
+  var fl=$('.flip',box);if(fl)fl.onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('.flip button',box).forEach(function(x){x.classList.toggle('on',x===b)});var im=$('#stImg',box),n=im.cloneNode();n.src=b.dataset.v==='a'?p.imgAw:p.img;n.classList.toggle('aw',b.dataset.v==='a');im.replaceWith(n)};
 }
 function close(){sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
 sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('.x'))close()});
