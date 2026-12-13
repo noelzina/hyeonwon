@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2eee4">
+<title>현원대륙 — 구원록</title>
+<meta name="description" content="현원대륙은 방치형 무협 키우기 게임입니다. 하늘이 찢어진 지 삼 년, 흩어진 아홉 영웅을 모으세요.">
+<meta property="og:title" content="현원대륙 — 구원록">
+<meta property="og:description" content="하늘이 찢어진 지 삼 년. 흩어진 아홉 영웅이 그대를 기다린다.">
+<meta property="og:image" content="img/keyart.webp">
+<link rel="icon" href="img/m1_s.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Brush";src:url(font/brush.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#f2eee4;--bg2:#ebe6da;--card:rgba(255,253,248,.62);--card2:rgba(255,253,248,.85);--line:rgba(52,40,28,.16);--line2:rgba(52,40,28,.3);
+  --tx:#1f1a15;--dim:#4f463b;--dim2:#7a7062;--gold:#7a5320;--gold2:#9a6c2c;--red:#b02e1c;--red2:#c23a24;
+  --fire:#b8361f;--water:#2c6aa3;--earth:#3d7f4b;
+  --serif:"Gowun Batang","Noto Serif KR",serif;--head:"Song Myung","Gowun Batang",serif;--brush:"Brush","Song Myung",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#cfc7b6}
+body{margin:0 auto;max-width:560px;min-height:100vh;background:var(--bg);color:var(--tx);font:400 17px/1.85 var(--serif);word-break:keep-all;-webkit-font-smoothing:antialiased;box-shadow:0 0 80px rgba(0,0,0,.8)}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+body.lock{overflow:hidden}
+
+/* ── 입장 ── */
+.gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px;
+  background:radial-gradient(ellipse 70% 45% at 50% 42%,rgba(200,69,47,.14),transparent 70%),radial-gradient(ellipse at 50% 100%,#1b1611,#0a0908 70%);transition:opacity .9s ease,visibility .9s}
+.gate.out{opacity:0;visibility:hidden}
+.gate .tag{font-size:13px;letter-spacing:.5em;color:var(--dim);margin-bottom:22px}
+.gate h1{font:400 68px/1 var(--brush);color:var(--tx);letter-spacing:.02em;text-shadow:0 0 30px rgba(212,175,106,.25)}
+.gate .han{font:15px var(--head);letter-spacing:.6em;color:var(--gold);margin:14px 0 0 .6em}
+.gate .lead{margin-top:22px;color:var(--dim);font-size:16px;line-height:1.9}
+.ring{position:relative;width:230px;height:230px;margin:34px 0 26px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 60s linear infinite}
+.ring .tri8{fill:none;stroke:rgba(212,175,106,.32);stroke-width:.6}
+.ring text{font:9px var(--head);fill:rgba(212,175,106,.6)}
+.seal{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border:3px solid var(--red);border-radius:6px;display:grid;place-items:center;
+  font:700 44px/1 var(--head);color:var(--red2);background:rgba(200,69,47,.08);box-shadow:0 0 0 5px rgba(200,69,47,.12),0 0 40px rgba(200,69,47,.3);transform:rotate(-4deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s}
+.seal:hover{transform:rotate(-4deg) scale(1.05)}
+.gate.go .seal{transform:rotate(-4deg) scale(.82);background:rgba(200,69,47,.35)}
+.gate.go .ring svg{animation-duration:3s}
+.gate .enter{margin-top:6px;font:18px var(--head);letter-spacing:.3em;color:var(--tx);display:flex;align-items:center;gap:14px}
+.gate .enter::before,.gate .enter::after{content:"";width:40px;height:1px;background:var(--line2)}
+.gate .hint{font-size:13px;color:var(--dim2);margin-top:8px}
+.gate .skip{margin-top:30px;font-size:14px;color:var(--dim);border-bottom:1px solid var(--line2);padding-bottom:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── 위 띠 ── */
+.top{position:sticky;top:0;z-index:20;background:rgba(13,12,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand i{width:30px;height:30px;border:1.5px solid var(--red);border-radius:4px;display:grid;place-items:center;font:700 17px var(--head);font-style:normal;color:var(--red2)}
+.brand b{font:400 21px var(--brush);letter-spacing:.04em;display:block;line-height:1.1}
+.brand small{font-size:11px;color:var(--dim2);letter-spacing:.2em;display:block;line-height:1}
+.dl{font-size:13px;border:1px solid var(--line2);border-radius:99px;padding:6px 14px;text-decoration:none;color:var(--gold2)}
+.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:0 6px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;padding:10px 8px 12px;font-size:15.5px;color:var(--dim);position:relative;white-space:nowrap}
+.tabs button.on{color:var(--tx)}
+.tabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;background:var(--gold);border-radius:2px}
+
+/* ── 공통 ── */
+.panel{display:none;padding-bottom:30px}
+.panel.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec{padding:52px 22px 8px}
+.kick{font-size:12.5px;letter-spacing:.4em;color:var(--red2);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.kick::before{content:"";width:22px;height:1px;background:var(--red)}
+h2{font:400 30px/1.35 var(--head);letter-spacing:.01em}
+.sub{color:var(--dim);margin-top:10px;font-size:16px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 0;padding:17px 20px;border-radius:12px;text-decoration:none;font:18px var(--head);letter-spacing:.08em;
+  color:#1a1208;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 8px 24px rgba(212,175,106,.18)}
+.btn small{font:13px var(--serif);opacity:.75;letter-spacing:0}
+
+/* ── 세계(첫 장) ── */
+.hero{position:relative;height:min(86vh,720px);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.06);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translateY(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.15) 0%,transparent 30%,rgba(13,12,11,.55) 62%,var(--bg) 96%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 22px 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;border:1px solid var(--line2);border-radius:99px;padding:4px 12px;color:var(--gold2);background:rgba(13,12,11,.5)}
+.hero h1{font:400 34px/1.35 var(--head);margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--red2)}
+.hero p{color:#cfc6b2;margin-top:12px;font-size:16px}
+.story p+p{margin-top:16px}
+.story .quote{font:400 26px/1.6 var(--brush);color:var(--gold2);margin:20px 0 22px;padding-left:16px;border-left:2px solid var(--red)}
+.facts{margin-top:26px;padding:6px 18px}
+.facts div{display:flex;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.facts div:last-child{border:0}
+.facts dt{flex:0 0 44px;color:var(--gold);font-family:var(--head)}
+.facts dd{color:#d9d1bf}
+.gloss{display:grid;gap:12px;margin-top:24px}
+.gloss li{padding:18px 18px 16px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:start}
+.gloss b{grid-row:span 2;font:400 38px/1 var(--head);color:var(--gold);text-align:center;padding-top:4px}
+.gloss h3{font:400 19px var(--head)}
+.gloss p{font-size:15.5px;color:var(--dim);line-height:1.75}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.ways li{padding:18px 16px}
+.ways span{font-size:12px;color:var(--red2);letter-spacing:.2em}
+.ways h3{font:400 28px/1.2 var(--brush);margin:6px 0 8px}
+.ways p{font-size:15px;color:var(--dim);line-height:1.7}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.hub button{text-align:left;padding:18px 16px;display:block;width:100%}
+.hub span{font-size:12px;color:var(--red2)}
+.hub h3{font:400 21px var(--head);margin:4px 0 6px}
+.hub p{font-size:14.5px;color:var(--dim);line-height:1.65}
+.hub .go{display:block;margin-top:10px;font-size:13px;color:var(--gold);font-style:normal}
+
+/* ── 영웅 ── */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.filters button{padding:8px 15px;border:1px solid var(--line2);border-radius:99px;font-size:15px;color:var(--dim);background:var(--bg2)}
+.filters button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1208;border-color:transparent}
+.filters.el{margin-top:10px}
+.count{margin-top:16px;font-size:14px;color:var(--dim2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pc{text-align:left;width:100%;overflow:hidden;display:block;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.pc[hidden]{display:none}
+.pc .pic{display:block;position:relative;aspect-ratio:3/4;background-size:cover;background-position:center;overflow:hidden}
+.pc .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(13,12,11,.75))}
+.pc .pic img{position:absolute;left:50%;top:5%;width:100%;max-width:none;transform:translateX(-50%);transition:transform .5s ease}
+.pc:hover .pic img{transform:translateX(-50%) scale(1.04)}
+.pc .gb{position:absolute;right:8px;top:8px;z-index:2;font-size:12px;padding:2px 10px;border-radius:99px;background:rgba(13,12,11,.72);border:1px solid var(--line2);color:var(--gold2)}
+.pc .meta{display:block;padding:12px 13px 14px}
+.pc .ln{display:block;font-size:12.5px}
+.pc h3{font:400 25px/1.2 var(--brush);margin:3px 0 2px}
+.pc .wp{display:block;font-size:13px;color:var(--dim2);line-height:1.5}
+.pc.my{border-color:rgba(212,175,106,.55)}
+.pc.my .gb{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1208;border:0}
+.el-fire{color:var(--fire)}.el-water{color:var(--water)}.el-earth{color:var(--earth)}
+.ties{margin-top:22px}
+.ties li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.ties li[data-p]{cursor:pointer}
+.ties .pair{display:flex;flex:0 0 auto}
+.ties img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--card2);border:1px solid var(--line2)}
+.ties .pair img+img{margin-left:-12px}
+.ties .nm{font-family:var(--head);font-size:16px}
+.ties .k{font-size:12px;padding:1px 8px;border-radius:99px;margin-left:6px}
+.ties .k.close{color:var(--earth);border:1px solid rgba(127,192,138,.4)}
+.ties .k.clash{color:var(--red2);border:1px solid rgba(224,97,74,.4)}
+.ties p{font-size:14.5px;color:var(--dim);line-height:1.6}
+
+/* ── 연표 ── */
+.tl{margin-top:30px;position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--red),var(--line2) 30%,var(--line2) 80%,var(--gold))}
+.tl li{position:relative;padding-bottom:30px}
+.tl li::before{content:"";position:absolute;left:-25px;top:9px;width:11px;height:11px;border:2px solid var(--gold);border-radius:50%;background:var(--bg)}
+.tl li.now::before{background:var(--red);border-color:var(--red2);box-shadow:0 0 12px var(--red)}
+.tl .when{font-size:13px;color:var(--red2);letter-spacing:.2em}
+.tl h3{font:400 21px var(--head);margin:4px 0 6px}
+.tl p{color:var(--dim);font-size:16px}
+
+/* ── 영맥 ── */
+.veins{display:grid;gap:12px;margin-top:26px}
+.vein{padding:20px 18px;display:grid;grid-template-columns:70px 1fr;gap:6px 16px;align-items:center}
+.vein b{grid-row:span 3;font:400 60px/1 var(--head);text-align:center}
+.vein h3{font:400 22px var(--head)}
+.vein .ls{display:flex;gap:6px;flex-wrap:wrap}
+.vein .ls span{font-size:13px;border:1px solid var(--line2);border-radius:99px;padding:1px 10px;color:#d9d1bf}
+.vein p{font-size:14.5px;color:var(--dim)}
+.rule{margin-top:14px;padding:22px 18px;text-align:center}
+.rule svg{width:190px;margin:0 auto 10px;display:block}
+.rule p{color:#d9d1bf}
+.lines{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+.lines li{padding:14px 8px;text-align:center}
+.lines strong{display:block;font:400 18px var(--head)}
+.lines span{display:block;font-size:12.5px;color:var(--dim2)}
+.lines em{display:block;font-style:normal;font-size:13px;color:var(--gold);margin-top:4px}
+
+/* ── 신수·영수 ── */
+.beasts{display:grid;gap:16px;margin-top:26px}
+.beast{overflow:hidden}
+.beast .bp{position:relative;aspect-ratio:760/508;background:radial-gradient(ellipse at 50% 60%,#2a2219,#120f0c)}
+.beast .bp img{width:100%;height:100%;object-fit:contain}
+.beast .ord{position:absolute;left:14px;top:10px;font:400 34px var(--head);color:rgba(212,175,106,.5)}
+.beast .bt{padding:16px 18px 18px}
+.beast h3{font:400 28px var(--brush)}
+.beast .bs{font-size:13.5px;margin:2px 0 8px}
+.beast p{font-size:15.5px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.tile{padding:16px 12px 14px;text-align:center}
+.tile img{width:96px;height:96px;object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.tile b{display:block;font:400 17px var(--head);line-height:1.5}
+.tile .gr{display:inline-block;font-size:12px;margin:4px 0 6px;padding:0 9px;border-radius:99px;border:1px solid var(--line2);color:var(--gold2)}
+.tile em{display:block;font-style:normal;font-size:13.5px;color:var(--dim);line-height:1.6}
+.fam{grid-column:1/-1;padding:16px 4px 2px;display:flex;align-items:baseline;gap:10px}
+.fam b{font:400 22px var(--head)}
+.fam span{font-size:13.5px;color:var(--dim2)}
+
+/* ── 즐길 거리 ── */
+.sys{display:grid;gap:10px;margin-top:24px}
+.sys li{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px;align-items:start}
+.sys img{width:56px;height:56px;object-fit:contain}
+.sys b{font:400 19px var(--head)}
+.sys p{font-size:15px;color:var(--dim);line-height:1.7;margin-top:2px}
+.plays{display:grid;gap:14px;margin-top:24px}
+.plays li{overflow:hidden}
+.plays img{width:100%;aspect-ratio:2.4/1;object-fit:cover}
+.plays div{padding:14px 16px 16px}
+.plays b{font:400 20px var(--head)}
+.plays p{font-size:15px;color:var(--dim);margin-top:4px}
+
+/* ── 바닥 ── */
+.foot{margin-top:40px;padding:34px 22px 50px;border-top:1px solid var(--line);text-align:center;color:var(--dim2);font-size:13.5px}
+.foot b{display:block;font:400 28px var(--brush);color:var(--tx)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:16px 0;font-size:14.5px;color:var(--dim)}
+.foot nav a{text-decoration:none}
+.totop{position:fixed;right:max(16px,calc(50vw - 264px));bottom:18px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(13,12,11,.85);color:var(--gold);opacity:0;pointer-events:none;transition:opacity .3s}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* ── 인물 상세 ── */
+.sheet{position:fixed;inset:0;z-index:40;display:none;background:rgba(0,0,0,.7)}
+.sheet.on{display:block}
+.sheet .in{position:absolute;left:50%;bottom:0;width:100%;max-width:560px;height:94vh;transform:translateX(-50%);background:var(--bg);border-radius:20px 20px 0 0;overflow-y:auto;animation:up .4s cubic-bezier(.2,.9,.3,1);border-top:1px solid var(--line2)}
+@keyframes up{from{transform:translate(-50%,100%)}}
+.sheet .x{position:sticky;top:10px;float:right;margin:10px 12px 0 0;z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(13,12,11,.8);border:1px solid var(--line2);font-size:22px;color:var(--tx)}
+.stage{position:relative;aspect-ratio:1/1;background-size:cover;background-position:center;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--bg))}
+.stage img{position:absolute;left:50%;top:4%;height:150%;max-width:none;transform:translateX(-50%);animation:rise .6s ease}
+@keyframes rise{from{opacity:0;transform:translate(-50%,5%)}}
+.flip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;display:flex;background:rgba(13,12,11,.8);border:1px solid var(--line2);border-radius:99px;padding:3px;white-space:nowrap}
+.flip button{padding:6px 16px;border-radius:99px;font-size:14px;color:var(--dim)}
+.flip button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1208}
+.info{padding:6px 22px 50px}
+.info .tagl{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.info .tagl .g{padding:1px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--gold2)}
+.info h2{font:400 46px/1.2 var(--brush);margin-top:8px}
+.info .hj{font-family:var(--head);color:var(--dim);letter-spacing:.3em;font-size:15px}
+.info .say{margin:16px 0 4px;font:400 22px/1.6 var(--brush);color:var(--gold2)}
+.info dl{margin-top:18px;padding:4px 16px}
+.info dl div{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.info dl div:last-child{border:0}
+.info dt{flex:0 0 52px;color:var(--gold);font-family:var(--head);font-size:15px}
+.info dd{font-size:15.5px}
+.info .intro{margin-top:18px;color:#d9d1bf}
+.info h4{font:400 19px var(--head);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.info h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.sk{display:flex;flex-wrap:wrap;gap:8px}
+.sk span{font-size:14.5px;padding:5px 12px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+.sk span i{font-style:normal;font-size:12px;color:var(--gold);margin-left:6px}
+.ult{margin-top:10px;padding:14px 16px;border-radius:10px;border:1px solid rgba(200,69,47,.5);background:linear-gradient(180deg,rgba(200,69,47,.18),rgba(200,69,47,.05));font:400 24px var(--brush)}
+.ult small{display:block;font:12.5px var(--serif);color:var(--red2);letter-spacing:.2em}
+
+
+/* ── 무협 꾸밈 ── */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .78 0 0 0 0 .64 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h2{font:400 38px/1.25 var(--brush);letter-spacing:.02em}
+.sec{position:relative}
+.panel{position:relative}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:340px;background:url(img/ink2.webp) 50% 100%/auto 100% no-repeat;opacity:.2;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 30%,#000 55%,transparent);mask:linear-gradient(transparent,#000 30%,#000 55%,transparent)}
+#p-world::before{display:none}
+#p-history::before{background-image:url(img/ink3.webp)}#p-beasts::before{background-image:url(img/ink1.webp)}#p-play::before{background-image:url(img/ink3.webp)}
+.sec[data-wm]::after{content:attr(data-wm);position:absolute;right:6px;top:34px;writing-mode:vertical-rl;font:400 120px/1 var(--head);color:rgba(212,175,106,.055);pointer-events:none;letter-spacing:.05em}
+.sec+.sec{padding-top:70px}
+.sec+.sec::before{content:"❖";position:absolute;left:22px;right:22px;top:22px;height:14px;line-height:14px;text-align:center;font-size:12px;color:var(--red);
+  background:linear-gradient(90deg,transparent,var(--line2) 25%,transparent 45%,transparent 55%,var(--line2) 75%,transparent) 0 50%/100% 1px no-repeat}
+.card,.pc{position:relative;border-radius:3px}
+.card::before,.pc::before{content:"";position:absolute;inset:4px;border:1px solid rgba(212,175,106,.09);pointer-events:none;z-index:3}
+.card::after,.pc::after{content:"";position:absolute;inset:-1px;pointer-events:none;z-index:3;--c:rgba(212,175,106,.75);
+  background:linear-gradient(var(--c),var(--c)) 0 0/14px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 14px,
+  linear-gradient(var(--c),var(--c)) 100% 0/14px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 14px,
+  linear-gradient(var(--c),var(--c)) 0 100%/14px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 14px,
+  linear-gradient(var(--c),var(--c)) 100% 100%/14px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 14px;background-repeat:no-repeat}
+.filters button{border-radius:3px}
+.chip{border-radius:3px}
+.btn{border-radius:3px;position:relative}
+.btn::before{content:"";position:absolute;inset:4px;border:1px solid rgba(26,18,8,.35);pointer-events:none}
+.pc.my .gb{background:linear-gradient(180deg,#d9573f,#a92a1b);color:#fbe9d8;border-radius:2px;font-family:var(--head);transform:rotate(-4deg);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pc .gb{border-radius:2px}
+.pc h3{font-size:27px}
+.vt{position:absolute;writing-mode:vertical-rl;font:400 15px var(--head);letter-spacing:.45em;color:rgba(212,175,106,.55);pointer-events:none}
+.gate .vt.l{left:18px;top:50%;transform:translateY(-50%)}.gate .vt.r{right:18px;top:50%;transform:translateY(-50%)}
+.gate::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36vh;background:url(img/ink1.webp) 50% 100%/auto 100% no-repeat;opacity:.22;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 50%);mask:linear-gradient(transparent,#000 50%)}
+.gate>*{position:relative;z-index:1}.gate .vt,.gate .ashes{position:absolute}.gate .ashes{z-index:0}
+.hero .vt{right:16px;top:70px;z-index:2;color:rgba(240,215,159,.85);text-shadow:0 2px 8px #000;font-size:16px}
+.ashes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.ash{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(#ffcf8a,rgba(224,97,74,.0) 70%);animation:ash linear infinite;opacity:0}
+.ash.p{width:9px;height:6px;border-radius:60% 0 60% 0;background:linear-gradient(135deg,#e0614a,#8e1b15);filter:blur(.3px)}
+@keyframes ash{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}90%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),105vh) rotate(540deg)}}
+.mtn{height:190px;margin-top:20px;background:url(img/ink1.webp) 50% 100%/auto 100% no-repeat;opacity:.26;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+.foot{position:relative;margin-top:0}
+.foot::before{content:"江湖";position:absolute;left:50%;top:-8px;transform:translateX(-50%);font:400 110px/1 var(--head);color:rgba(212,175,106,.05);letter-spacing:.2em;pointer-events:none}
+.tl li::before{border-radius:1px;transform:rotate(45deg)}
+.tl .when{font-family:var(--head)}
+.tl h3{font:400 25px var(--brush)}
+.gloss h3,.hub h3,.sys b,.plays b,.vein h3,.fam b{font-family:var(--brush);font-size:26px;line-height:1.3;font-weight:400}
+.tile b{font-family:var(--brush);font-size:20px}
+.facts dt{font-family:var(--brush);font-size:20px}
+
+/* ── 한지 ── */
+body{background:url(img/hanji.webp) 0 0/360px auto,var(--bg);box-shadow:0 0 60px rgba(60,45,30,.35)}
+.gate{background:radial-gradient(ellipse 70% 45% at 50% 42%,rgba(176,46,28,.08),transparent 70%),url(img/hanji.webp) 0 0/360px auto,#f2eee4}
+.gate h1{color:#14100c;text-shadow:none}
+.gate .sub,.gate p,.gate small{color:var(--dim)}
+.ring .tri8,.ring circle{stroke:rgba(40,30,20,.35)!important}
+.ring text{fill:rgba(40,30,20,.65)}
+.seal{color:#fbefe6!important;background:linear-gradient(180deg,#c63a25,#97231a)!important;box-shadow:0 6px 18px rgba(150,35,25,.35)!important;border-color:#7d1c14!important}
+.gate .vt,.vt{color:rgba(40,30,20,.55)}
+.ash{background:radial-gradient(rgba(40,30,20,.55),transparent 70%)}
+.top{background:rgba(242,238,228,.93)}
+.hero::after{background:linear-gradient(180deg,rgba(20,15,10,.12) 0%,transparent 30%,rgba(242,238,228,.55) 66%,var(--bg) 96%)}
+.hero p{color:var(--dim)}
+.hero .chip{color:#f6eedb;background:rgba(25,19,13,.62);border-color:rgba(246,238,219,.35)}
+.chip{color:var(--gold);background:rgba(255,253,248,.55)}
+.facts dd,.vein .ls span,.rule p,.info .intro{color:var(--dim)}
+.flip button{color:#efe4cb!important}.flip button.on{background:linear-gradient(180deg,#c63a25,#97231a)!important;color:#fff4ea!important}
+.btn,.filters button.on{background:linear-gradient(180deg,#3b322a,#16120e)!important;color:#f4efe3!important;border-color:transparent}
+.btn::before{border-color:rgba(244,239,227,.22)}
+.btn small,.btn span{color:#cdbf9f}
+.filters button{background:rgba(255,253,248,.6);color:var(--dim)}
+.pc .gb{color:#f6eedb}
+.pc.my{border-color:rgba(122,83,32,.55)}
+.card,.pc{box-shadow:0 2px 10px rgba(60,45,30,.08)}
+.card::before,.pc::before{border-color:rgba(52,40,28,.1)}
+.card::after,.pc::after{--c:rgba(52,40,28,.6)}
+.sec[data-wm]::after{color:rgba(30,22,15,.055)}
+.foot::before{color:rgba(30,22,15,.05)}
+.panel::before{opacity:.16}
+.mtn{opacity:.2}
+.gate::after{opacity:.2}
+.totop{background:rgba(242,238,228,.9);color:var(--tx)}
+.sheet .in,.sheet-in,#sheetIn{background:url(img/hanji.webp) 0 0/360px auto,var(--bg)}
+.ties .k.close{border-color:rgba(61,127,75,.45)}.ties .k.clash{border-color:rgba(184,54,31,.45)}
+.ult{color:var(--tx)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="lock">
+
+<div class="gate" id="gate" role="dialog" aria-label="입장">
+  <div class="ashes" data-n="22"></div>
+  <span class="vt l">천하를 지키던 신수가 물들고</span><span class="vt r">아홉 결이 다시 깨어나니</span>
+  <p class="tag">구원록 · 九元錄</p>
+  <h1>현원대륙</h1>
+  <p class="han">玄元大陸</p>
+  <div class="ring">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="96" class="tri8" stroke-dasharray="2 3"/>
+      <circle cx="100" cy="100" r="84" class="tri8"/>
+      <circle cx="100" cy="100" r="62" class="tri8"/>
+      <polygon class="tri8" points="100,16 159,41 184,100 159,159 100,184 41,159 16,100 41,41"/>
+      <polygon class="tri8" points="100,38 144,56 162,100 144,144 100,162 56,144 38,100 56,56"/>
+      <path class="tri8" d="M100 16V184M16 100H184M41 41L159 159M159 41L41 159"/>
+      <text x="100" y="12" text-anchor="middle">乾</text><text x="164" y="38" text-anchor="middle">兌</text><text x="192" y="103" text-anchor="middle">離</text><text x="164" y="168" text-anchor="middle">震</text>
+      <text x="100" y="197" text-anchor="middle">坤</text><text x="36" y="168" text-anchor="middle">艮</text><text x="8" y="103" text-anchor="middle">坎</text><text x="36" y="38" text-anchor="middle">巽</text>
+    </svg>
+    <button class="seal" id="seal" aria-label="인장을 눌러 입장">玄</button>
+  </div>
+  <p class="lead">하늘이 찢어진 지 삼 년.<br>흩어진 아홉 영웅이 그대를 기다린다.</p>
+  <button class="enter" id="enter">대륙에 들어선다</button>
+  <p class="hint">인장을 누르면 기록이 펼쳐집니다</p>
+  <button class="skip" id="skip">연출 없이 보기</button>
+</div>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#world" data-tab="world"><i>玄</i><span><b>현원대륙</b><small>구원록</small></span></a>
+    <a class="dl" href="https://github.com/noelzina/hyeonwon/releases/tag/apk">설치 파일 받기</a>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="world" class="on">세계</button>
+    <button data-tab="heroes">영웅</button>
+    <button data-tab="history">연표</button>
+    <button data-tab="veins">영맥</button>
+    <button data-tab="beasts">신수</button>
+    <button data-tab="relics">성물</button>
+    <button data-tab="play">즐길 거리</button>
+  </nav>
+</header>
+
+<main>
+<!-- 세계 -->
+<section class="panel on" id="p-world">
+  <div class="hero">
+    <img src="img/keyart.webp" alt="현원대륙의 영웅들" width="600" height="1300">
+    <div class="ashes" data-n="14"></div>
+    <div class="txt">
+      <div class="chips"><span class="chip">무협</span><span class="chip">방치 키우기</span><span class="chip">영웅 54명</span><span class="chip">안드로이드</span></div>
+      <h1>하늘이 찢어지고,<br><em>신수</em>가 물들었다</h1>
+      <p>세 줄기 영맥 위의 현원대륙. 흩어진 아홉 영웅을 모으고, 키우고, 깨워 물든 신수를 되찾는 무협 키우기입니다.</p>
+    </div>
+  </div>
+
+  <div class="sec story" data-wm="序章">
+    <p class="kick rv">序 · 이야기의 시작</p>
+    <h2 class="rv">하늘이 찢어진 지 삼 년</h2>
+    <p class="quote rv">흩어진 아홉 결이<br>그대를 기다린다.</p>
+    <p class="rv">현원대륙의 땅 밑으로는 세 줄기 영맥이 흐른다. 불과 물과 흙이다. 아득한 옛날 태고 신수들은 그 영맥을 지키며 사람에게 무공을 가르쳤고, 그 위에 무림이 섰다.</p>
+    <p class="rv">삼 년 전 하늘에 허공열이 열렸다. 신수들은 공허에 물들기 직전, 넋의 가장 맑은 결을 찢어 영맥에 흘려보냈다. 그 결이 깃든 아홉을 옛 전설은 구원(九元)이라 부른다.</p>
+    <dl class="facts card rv">
+      <div><dt>때</dt><dd>허공열이 열린 지 삼 년</dd></div>
+      <div><dt>곳</dt><dd>세 줄기 영맥 위의 현원대륙</dd></div>
+      <div><dt>적</dt><dd>허공 너머의 공허마군</dd></div>
+      <div><dt>희망</dt><dd>신수의 결이 깃든 아홉, 구원</dd></div>
+      <div><dt>그대</dt><dd>흩어진 아홉을 모으는 사람</dd></div>
+    </dl>
+  </div>
+
+  <div class="sec">
+    <p class="kick rv">처음 오신 분께</p>
+    <h2 class="rv">이 낱말만 알면 됩니다</h2>
+    <ul class="gloss">
+      <li class="card rv"><b>脈</b><h3>영맥</h3><p>땅 밑을 흐르는 세 줄기 기운. 불 · 물 · 흙. 모든 영웅은 한 영맥에 속합니다.</p></li>
+      <li class="card rv"><b>裂</b><h3>허공열</h3><p>삼 년 전 하늘에 열린 균열. 원소와 영기를 먹는 공허마군이 쏟아졌습니다.</p></li>
+      <li class="card rv"><b>獸</b><h3>신수</h3><p>영맥을 지키던 태고의 짐승. 공허에 물들어 이제는 우두머리로 앞을 막아섭니다.</p></li>
+      <li class="card rv"><b>九</b><h3>구원</h3><p>신수가 남긴 맑은 결이 깃든 아홉 사람. 이 게임의 신화 영웅입니다.</p></li>
+      <li class="card rv"><b>覺</b><h3>각성</h3><p>신화 영웅이 우두머리 앞에서 깨어나는 모습. 겉모습과 무공이 함께 바뀝니다.</p></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <p class="kick rv">그대의 길</p>
+    <h2 class="rv">네 갈래가 보인다</h2>
+    <ul class="ways">
+      <li class="card rv"><span>01</span><h3>모으라</h3><p>영웅과 성물, 영수를 소환하고 합쳐 흩어진 아홉을 찾는다.</p></li>
+      <li class="card rv"><span>02</span><h3>키우라</h3><p>제작하고, 강화하고, 초월한다. 어제보다 오늘 더 세진다.</p></li>
+      <li class="card rv"><span>03</span><h3>깨우라</h3><p>우두머리 앞에서 신화가 각성하고, 궁극기가 하늘을 가른다.</p></li>
+      <li class="card rv"><span>04</span><h3>되찾으라</h3><p>사신수를 치고 넋을 모아, 물든 신수를 되돌린다.</p></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <p class="kick rv">기록 펼쳐 보기</p>
+    <h2 class="rv">더 알아보기</h2>
+    <div class="hub">
+      <button class="card rv" data-tab="heroes"><span>01</span><h3>영웅</h3><p>신화 아홉을 비롯한 54명. 저마다 다른 인물입니다.</p><em class="go">펼치기 →</em></button>
+      <button class="card rv" data-tab="history"><span>02</span><h3>연표</h3><p>태고에서 허공열, 그리고 지금까지.</p><em class="go">펼치기 →</em></button>
+      <button class="card rv" data-tab="veins"><span>03</span><h3>영맥</h3><p>불 · 물 · 흙, 서로 누르고 눌리는 세 기운.</p><em class="go">펼치기 →</em></button>
+      <button class="card rv" data-tab="beasts"><span>04</span><h3>신수 · 영수</h3><p>되찾아야 할 사신수와 곁을 지키는 영수.</p><em class="go">펼치기 →</em></button>
+      <button class="card rv" data-tab="relics"><span>05</span><h3>성물 · 등 장식</h3><p>네 갈래 성물과 등에 두르는 장식.</p><em class="go">펼치기 →</em></button>
+      <button class="card rv" data-tab="play"><span>06</span><h3>즐길 거리</h3><p>자동 전투부터 문파, 기간 행사까지.</p><em class="go">펼치기 →</em></button>
+    </div>
+    <a class="btn rv" href="https://github.com/noelzina/hyeonwon/releases/tag/apk">안드로이드 설치 파일 받기 <small>무료</small></a>
+  </div>
+</section>
+
+<!-- 영웅 -->
+<section class="panel" id="p-heroes">
+  <div class="sec" data-wm="英雄">
+    <p class="kick">九元錄 · 인물</p>
+    <h2>강호의 영웅 54명</h2>
+    <p class="sub">카드를 누르면 영웅 소개가 열립니다. 신화 아홉은 기본 모습과 각성 모습을 함께 볼 수 있습니다.</p>
+    <div class="filters" id="fg"><button data-g="" class="on">전체</button><button data-g="신화">신화</button><button data-g="전설">전설</button><button data-g="영웅">영웅</button><button data-g="희귀">희귀</button><button data-g="고급">고급</button><button data-g="일반">일반</button></div>
+    <div class="filters el" id="fe"><button class="on" data-e="">모든 영맥</button><button data-e="불">火 불</button><button data-e="물">水 물</button><button data-e="흙">土 흙</button></div>
+    <p class="count" id="cnt"></p>
+    <div class="grid" id="grid"><button class="pc my" data-p="m1" data-g="신화" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/m1.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-fire">불 · 폭풍</span><h3>소청뇌</h3><span class="wp">蘇靑雷 · 쌍검</span></span></button><button class="pc my" data-p="m2" data-g="신화" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/m2.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-fire">불 · 불</span><h3>염화연</h3><span class="wp">炎華蓮 · 철선(쇠 부채)</span></span></button><button class="pc my" data-p="m3" data-g="신화" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/m3.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-fire">불 · 용암</span><h3>적강아</h3><span class="wp">赤剛娥 · 대검</span></span></button><button class="pc my" data-p="m4" data-g="신화" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/m4.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-water">물 · 물</span><h3>수려화</h3><span class="wp">水麗華 · 연검</span></span></button><button class="pc my" data-p="m5" data-g="신화" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/m5.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-water">물 · 얼음</span><h3>설빙아</h3><span class="wp">雪氷兒 · 영력 구슬</span></span></button><button class="pc my" data-p="m6" data-g="신화" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/m6.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-water">물 · 신비</span><h3>몽환비</h3><span class="wp">夢幻妃 · 우산과 검</span></span></button><button class="pc my" data-p="m7" data-g="신화" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/m7.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-earth">흙 · 자연</span><h3>윤가람</h3><span class="wp">권갑(주먹)</span></span></button><button class="pc my" data-p="m8" data-g="신화" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/m8.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-earth">흙 · 빛</span><h3>백광희</h3><span class="wp">白光姬 · 장창</span></span></button><button class="pc my" data-p="m9" data-g="신화" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/m9.webp" alt="" loading="lazy"><span class="gb">신화</span></span><span class="meta"><span class="ln el-earth">흙 · 어둠</span><h3>야월영</h3><span class="wp">夜月影 · 태도</span></span></button><button class="pc" data-p="g04_11" data-g="전설" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g04_11.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-fire">불 · 폭풍</span><h3>뇌명화</h3><span class="wp">雷鳴花 · 뇌문 쌍검</span></span></button><button class="pc" data-p="g04_12" data-g="전설" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g04_12.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-fire">불 · 불</span><h3>홍염무</h3><span class="wp">紅炎舞 · 주작 깃 대철선</span></span></button><button class="pc" data-p="g04_13" data-g="전설" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g04_13.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-fire">불 · 용암</span><h3>염강희</h3><span class="wp">炎剛姬 · 화산암 참마대검</span></span></button><button class="pc" data-p="g04_21" data-g="전설" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g04_21.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-water">물 · 물</span><h3>창파월</h3><span class="wp">滄波月 · 월영 연검</span></span></button><button class="pc" data-p="g04_22" data-g="전설" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g04_22.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-water">물 · 얼음</span><h3>설무선</h3><span class="wp">雪舞仙 · 빙정 영주 3개</span></span></button><button class="pc" data-p="g04_23" data-g="전설" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g04_23.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-water">물 · 신비</span><h3>접몽향</h3><span class="wp">蝶夢香 · 호접 지우산과 세검</span></span></button><button class="pc" data-p="g04_31" data-g="전설" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g04_31.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-earth">흙 · 자연</span><h3>청풍령</h3><span class="wp">靑風鈴 · 청옥 호조 권갑</span></span></button><button class="pc" data-p="g04_32" data-g="전설" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g04_32.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-earth">흙 · 빛</span><h3>천양선</h3><span class="wp">天陽仙 · 일륜 장창</span></span></button><button class="pc" data-p="g04_33" data-g="전설" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g04_33.webp" alt="" loading="lazy"><span class="gb">전설</span></span><span class="meta"><span class="ln el-earth">흙 · 어둠</span><h3>흑련영</h3><span class="wp">黑蓮影 · 묵련 태도</span></span></button><button class="pc" data-p="g03_11" data-g="영웅" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g03_11.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-fire">불 · 폭풍</span><h3>섬영</h3><span class="wp">閃影 · 쌍구(갈고리 쌍검)</span></span></button><button class="pc" data-p="g03_12" data-g="영웅" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g03_12.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-fire">불 · 불</span><h3>화령</h3><span class="wp">火鈴 · 금방울 달린 철선</span></span></button><button class="pc" data-p="g03_13" data-g="영웅" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g03_13.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-fire">불 · 용암</span><h3>화암</h3><span class="wp">火岩 · 용암 균열 대검</span></span></button><button class="pc" data-p="g03_21" data-g="영웅" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g03_21.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-water">물 · 물</span><h3>유란</h3><span class="wp">流蘭 · 쌍갈래 연검</span></span></button><button class="pc" data-p="g03_22" data-g="영웅" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g03_22.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-water">물 · 얼음</span><h3>한월</h3><span class="wp">寒月 · 큰 영주 2개</span></span></button><button class="pc" data-p="g03_23" data-g="영웅" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g03_23.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-water">물 · 신비</span><h3>환령</h3><span class="wp">幻鈴 · 방울 달린 우산과 세검</span></span></button><button class="pc" data-p="g03_31" data-g="영웅" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g03_31.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-earth">흙 · 자연</span><h3>녹주</h3><span class="wp">綠珠 · 비취 권갑</span></span></button><button class="pc" data-p="g03_32" data-g="영웅" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g03_32.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-earth">흙 · 빛</span><h3>휘령</h3><span class="wp">輝玲 · 금장 장창</span></span></button><button class="pc" data-p="g03_33" data-g="영웅" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g03_33.webp" alt="" loading="lazy"><span class="gb">영웅</span></span><span class="meta"><span class="ln el-earth">흙 · 어둠</span><h3>월하</h3><span class="wp">月下 · 보라 끈을 감은 태도</span></span></button><button class="pc" data-p="g02_11" data-g="희귀" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g02_11.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-fire">불 · 폭풍</span><h3>청전</h3><span class="wp">靑電 · 쌍 호접도</span></span></button><button class="pc" data-p="g02_12" data-g="희귀" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g02_12.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-fire">불 · 불</span><h3>주란</h3><span class="wp">朱蘭 · 깃털 부채</span></span></button><button class="pc" data-p="g02_13" data-g="희귀" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g02_13.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-fire">불 · 용암</span><h3>강옥</h3><span class="wp">剛玉 · 톱니 대검</span></span></button><button class="pc" data-p="g02_21" data-g="희귀" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g02_21.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-water">물 · 물</span><h3>해옥</h3><span class="wp">海玉 · 진주 장식 연검</span></span></button><button class="pc" data-p="g02_22" data-g="희귀" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g02_22.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-water">물 · 얼음</span><h3>빙옥</h3><span class="wp">氷玉 · 얼음 구슬 2개</span></span></button><button class="pc" data-p="g02_23" data-g="희귀" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g02_23.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-water">물 · 신비</span><h3>몽접</h3><span class="wp">夢蝶 · 나비 문양 우산과 세검</span></span></button><button class="pc" data-p="g02_31" data-g="희귀" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g02_31.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-earth">흙 · 자연</span><h3>취란</h3><span class="wp">翠蘭 · 대나무 마디 권갑</span></span></button><button class="pc" data-p="g02_32" data-g="희귀" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g02_32.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-earth">흙 · 빛</span><h3>명주</h3><span class="wp">明珠 · 십자창</span></span></button><button class="pc" data-p="g02_33" data-g="희귀" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g02_33.webp" alt="" loading="lazy"><span class="gb">희귀</span></span><span class="meta"><span class="ln el-earth">흙 · 어둠</span><h3>암향</h3><span class="wp">暗香 · 태도</span></span></button><button class="pc" data-p="g11_11" data-g="고급" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g11_11.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-fire">불 · 폭풍</span><h3>운소</h3><span class="wp">雲霄 · 쌍 유엽 단도</span></span></button><button class="pc" data-p="g11_12" data-g="고급" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g11_12.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-fire">불 · 불</span><h3>홍초</h3><span class="wp">紅綃 · 쇠살 부채</span></span></button><button class="pc" data-p="g11_13" data-g="고급" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g11_13.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-fire">불 · 용암</span><h3>적암</h3><span class="wp">赤岩 · 넓적 대검</span></span></button><button class="pc" data-p="g11_21" data-g="고급" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g11_21.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-water">물 · 물</span><h3>은파</h3><span class="wp">銀波 · 연검</span></span></button><button class="pc" data-p="g11_22" data-g="고급" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g11_22.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-water">물 · 얼음</span><h3>상화</h3><span class="wp">霜花 · 서리 문양 구슬 1개</span></span></button><button class="pc" data-p="g11_23" data-g="고급" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g11_23.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-water">물 · 신비</span><h3>자운</h3><span class="wp">紫雲 · 지우산과 단검</span></span></button><button class="pc" data-p="g11_31" data-g="고급" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g11_31.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-earth">흙 · 자연</span><h3>청엽</h3><span class="wp">靑葉 · 가죽 권갑</span></span></button><button class="pc" data-p="g11_32" data-g="고급" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g11_32.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-earth">흙 · 빛</span><h3>금란</h3><span class="wp">金蘭 · 철창</span></span></button><button class="pc" data-p="g11_33" data-g="고급" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g11_33.webp" alt="" loading="lazy"><span class="gb">고급</span></span><span class="meta"><span class="ln el-earth">흙 · 어둠</span><h3>흑연</h3><span class="wp">黑燕 · 짧은 태도</span></span></button><button class="pc" data-p="g01_11" data-g="일반" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g01_11.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-fire">불 · 폭풍</span><h3>풍아</h3><span class="wp">風兒 · 무쇠 쌍단검</span></span></button><button class="pc" data-p="g01_12" data-g="일반" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g01_12.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-fire">불 · 불</span><h3>연지</h3><span class="wp">燕脂 · 대나무 접부채</span></span></button><button class="pc" data-p="g01_13" data-g="일반" data-e="불"><span class="pic" style="background-image:url(img/bg2.webp)"><img src="img/u_g01_13.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-fire">불 · 용암</span><h3>흑단</h3><span class="wp">黑丹 · 무쇠 대도</span></span></button><button class="pc" data-p="g01_21" data-g="일반" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g01_21.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-water">물 · 물</span><h3>소류</h3><span class="wp">小流 · 허리띠 연검</span></span></button><button class="pc" data-p="g01_22" data-g="일반" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g01_22.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-water">물 · 얼음</span><h3>소설</h3><span class="wp">小雪 · 얼음 구슬 1개</span></span></button><button class="pc" data-p="g01_23" data-g="일반" data-e="물"><span class="pic" style="background-image:url(img/bg3.webp)"><img src="img/u_g01_23.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-water">물 · 신비</span><h3>노아</h3><span class="wp">露兒 · 종이우산과 송곳검</span></span></button><button class="pc" data-p="g01_31" data-g="일반" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g01_31.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-earth">흙 · 자연</span><h3>소죽</h3><span class="wp">小竹 · 붕대를 감은 주먹</span></span></button><button class="pc" data-p="g01_32" data-g="일반" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g01_32.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-earth">흙 · 빛</span><h3>효아</h3><span class="wp">曉兒 · 나무 자루 창</span></span></button><button class="pc" data-p="g01_33" data-g="일반" data-e="흙"><span class="pic" style="background-image:url(img/bg6.webp)"><img src="img/u_g01_33.webp" alt="" loading="lazy"><span class="gb">일반</span></span><span class="meta"><span class="ln el-earth">흙 · 어둠</span><h3>소야</h3><span class="wp">小夜 · 무쇠 도와 나무 칼집</span></span></button></div>
+  </div>
+  <div class="sec">
+    <p class="kick rv">인연</p>
+    <h2 class="rv">아홉 사이의 마음</h2>
+    <p class="sub rv">가까운 사이도, 부딪는 사이도 있습니다.</p>
+    <ul class="ties"><li data-p="m1"><span class="pair"><img src="img/m1.webp" alt=""><img src="img/m7.webp" alt=""></span><div><span class="nm">소청뇌 · 윤가람</span><span class="k close">가까움</span><p>같이 뛰는 동생</p></div></li><li data-p="m1"><span class="pair"><img src="img/m1.webp" alt=""><img src="img/m5.webp" alt=""></span><div><span class="nm">소청뇌 · 설빙아</span><span class="k clash">부딪침</span><p>느긋함을 못 참는다</p></div></li><li data-p="m2"><span class="pair"><img src="img/m2.webp" alt=""><img src="img/m8.webp" alt=""></span><div><span class="nm">염화연 · 백광희</span><span class="k close">가까움</span><p>서로를 인정하는 맞수</p></div></li><li data-p="m2"><span class="pair"><img src="img/m2.webp" alt=""><img src="img/m4.webp" alt=""></span><div><span class="nm">염화연 · 수려화</span><span class="k clash">부딪침</span><p>물과 불</p></div></li><li data-p="m2"><span class="pair"><img src="img/m2.webp" alt=""><img src="img/m3.webp" alt=""></span><div><span class="nm">염화연 · 적강아</span><span class="k clash">부딪침</span><p>같은 화산, 다른 방식</p></div></li><li data-p="m3"><span class="pair"><img src="img/m3.webp" alt=""><img src="img/m9.webp" alt=""></span><div><span class="nm">적강아 · 야월영</span><span class="k close">가까움</span><p>말없이 등을 맡긴다</p></div></li><li data-p="m3"><span class="pair"><img src="img/m3.webp" alt=""><img src="img/m7.webp" alt=""></span><div><span class="nm">적강아 · 윤가람</span><span class="k clash">부딪침</span><p>그의 훈련이 너무 고되다</p></div></li><li data-p="m4"><span class="pair"><img src="img/m4.webp" alt=""><img src="img/m6.webp" alt=""></span><div><span class="nm">수려화 · 몽환비</span><span class="k close">가까움</span><p>함께 차를 마신다</p></div></li><li data-p="m5"><span class="pair"><img src="img/m5.webp" alt=""><img src="img/m8.webp" alt=""></span><div><span class="nm">설빙아 · 백광희</span><span class="k close">가까움</span><p>뜻을 묻는 상대</p></div></li><li data-p="m6"><span class="pair"><img src="img/m6.webp" alt=""><img src="img/m9.webp" alt=""></span><div><span class="nm">몽환비 · 야월영</span><span class="k clash">부딪침</span><p>꿈과 어둠</p></div></li><li data-p="m8"><span class="pair"><img src="img/m8.webp" alt=""><img src="img/m9.webp" alt=""></span><div><span class="nm">백광희 · 야월영</span><span class="k clash">부딪침</span><p>빛과 그림자. 서로 필요하다는 것은 안다</p></div></li></ul>
+  </div>
+</section>
+
+<!-- 연표 -->
+<section class="panel" id="p-history">
+  <div class="sec" data-wm="年表">
+    <p class="kick">年表 · 허공열</p>
+    <h2>하늘이 찢어진 날,<br>대륙의 모든 것이 바뀌었다</h2>
+    <ol class="tl">
+      <li class="rv"><p class="when">태고</p><h3>영맥 위에 무림이 서다</h3><p>태고 신수들이 세 줄기 영맥을 지키며 사람에게 무공을 가르쳤다.</p></li>
+      <li class="rv"><p class="when">삼 년 전</p><h3>하늘이 찢어지다</h3><p>허공열이 열리고, 원소와 영기를 먹는 공허마군이 쏟아졌다.</p></li>
+      <li class="rv"><p class="when">그날</p><h3>세 대신수가 물들다</h3><p>천뢰백호 · 창해청룡 · 현무거신이 폭주하고, 무림을 묶던 천무맹의 본성이 통째로 삼켜졌다.</p></li>
+      <li class="rv"><p class="when">그 직전</p><h3>아홉 갈래의 결</h3><p>신수들은 넋의 맑은 결을 찢어 영맥에 흘려보냈다. 결은 저마다 닮은 사람을 찾아 깃들었다.</p></li>
+      <li class="rv now"><p class="when">지금</p><h3>흩어진 아홉을 모은다</h3><p>대륙에 박힌 허공의 쐐기를 뽑고, 물든 신수를 되찾을 때다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 영맥 -->
+<section class="panel" id="p-veins">
+  <div class="sec" data-wm="靈脈">
+    <p class="kick">靈脈 · 세 줄기 영맥</p>
+    <h2>누르는 쪽이 있으면,<br>눌리는 쪽도 있다</h2>
+    <p class="sub">세 영맥에서 아홉 계열이 갈라졌습니다. 적의 속성을 보고 영웅을 고르면 싸움이 한결 쉬워집니다.</p>
+    <div class="veins"><div class="vein card rv"><b class="el-fire">火</b><h3>불의 영맥</h3><div class="ls"><span>폭풍</span><span>불</span><span>용암</span></div><p>벼락과 불꽃, 용암의 기운. 빠르고 뜨겁다.</p></div><div class="vein card rv"><b class="el-water">水</b><h3>물의 영맥</h3><div class="ls"><span>물</span><span>얼음</span><span>신비</span></div><p>물결과 얼음, 꿈의 기운. 흘려보내고 얼린다.</p></div><div class="vein card rv"><b class="el-earth">土</b><h3>흙의 영맥</h3><div class="ls"><span>자연</span><span>빛</span><span>어둠</span></div><p>숲과 빛, 어둠의 기운. 단단하고 깊다.</p></div></div>
+    <div class="rule card rv">
+      <svg viewBox="0 0 200 150" aria-hidden="true">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(40,30,20,.7)"/></marker></defs>
+        <g fill="none" stroke="rgba(40,30,20,.45)" stroke-width="1.2"><path d="M88 36 L46 104" marker-end="url(#ar)"/><path d="M54 122 L146 122" marker-end="url(#ar)"/><path d="M154 104 L112 36" marker-end="url(#ar)"/></g>
+        <text x="100" y="30" text-anchor="middle" font-size="26" fill="#b8361f">火</text>
+        <text x="34" y="131" text-anchor="middle" font-size="26" fill="#3d7f4b">土</text>
+        <text x="166" y="131" text-anchor="middle" font-size="26" fill="#2c6aa3">水</text>
+      </svg>
+      <p>불은 흙을, 흙은 물을, 물은 불을 누른다.</p>
+    </div>
+    <p class="kick rv" style="margin-top:44px">아홉 계열 · 대표 신화</p>
+    <ul class="lines"><li class="card rv"><strong class="el-fire">폭풍</strong><span>연타</span><em>소청뇌</em></li><li class="card rv"><strong class="el-fire">불</strong><span>무공피해</span><em>염화연</em></li><li class="card rv"><strong class="el-fire">용암</strong><span>반격</span><em>적강아</em></li><li class="card rv"><strong class="el-water">물</strong><span>연타</span><em>수려화</em></li><li class="card rv"><strong class="el-water">얼음</strong><span>무공피해</span><em>설빙아</em></li><li class="card rv"><strong class="el-water">신비</strong><span>반격</span><em>몽환비</em></li><li class="card rv"><strong class="el-earth">자연</strong><span>연타</span><em>윤가람</em></li><li class="card rv"><strong class="el-earth">빛</strong><span>무공피해</span><em>백광희</em></li><li class="card rv"><strong class="el-earth">어둠</strong><span>반격</span><em>야월영</em></li></ul>
+  </div>
+</section>
+
+<!-- 신수 -->
+<section class="panel" id="p-beasts">
+  <div class="sec" data-wm="神獸">
+    <p class="kick">四神獸 · 사신수</p>
+    <h2>되찾아야 할 네 신수</h2>
+    <p class="sub">공허에 물든 신수는 우두머리가 되어 앞을 막아섭니다.</p>
+    <div class="beasts"><div class="beast card rv"><div class="bp"><img src="img/wb2.webp" alt="창해청룡" loading="lazy"><span class="ord">一</span></div><div class="bt"><h3>창해청룡</h3><p class="bs el-water">침식된 창해청룡 · 물 영맥</p><p>먹구름에서 내려오는 푸른 용이자 물의 영맥의 주인. 청록 비늘 사이로 공허의 자홍빛 균열이 났다.</p></div></div><div class="beast card rv"><div class="bp"><img src="img/wb4.webp" alt="염화주작" loading="lazy"><span class="ord">二</span></div><div class="bt"><h3>염화주작</h3><p class="bs el-fire">공허에 물든 염화주작 · 불 영맥</p><p>진홍과 금빛 불꽃 깃을 지닌 불새. 공허에 물들어 사신수의 넷째 자리에 섰다.</p></div></div><div class="beast card rv"><div class="bp"><img src="img/wb1.webp" alt="천뢰백호" loading="lazy"><span class="ord">三</span></div><div class="bt"><h3>천뢰백호</h3><p class="bs el-fire">타락한 천뢰백호 · 불 영맥</p><p>벼락을 두른 흰 범이자 불의 영맥의 주인. 털이 흑철빛으로 물들었고, 노란 벼락에 공허의 보랏빛 번개가 섞였다.</p></div></div><div class="beast card rv"><div class="bp"><img src="img/wb3.webp" alt="현무거신" loading="lazy"><span class="ord">四</span></div><div class="bt"><h3>현무거신</h3><p class="bs el-earth">폭주한 현무거신 · 흙 영맥</p><p>등에 산과 사원을 진 거북과 뱀이자 흙의 영맥의 주인. 공허의 사슬에 묶여 폭주한다.</p></div></div></div>
+  </div>
+  <div class="sec">
+    <p class="kick rv">靈獸 · 영수</p>
+    <h2 class="rv">곁을 지키는 영수</h2>
+    <p class="sub rv">영수는 함께 다니며 힘을 보탭니다. 등급이 높을수록 거드는 힘이 큽니다.</p>
+    <ul class="tiles"><li class="tile card rv"><img src="img/pet1.webp" alt="" loading="lazy"><b>아기 죽순령</b><span class="gr">희귀</span><em>최대 체력 +8%</em></li><li class="tile card rv"><img src="img/pet2.webp" alt="" loading="lazy"><b>물방울 잉어</b><span class="gr">희귀</span><em>회복 효율 +15%</em></li><li class="tile card rv"><img src="img/pet3.webp" alt="" loading="lazy"><b>불티 여우</b><span class="gr">영웅</span><em>기본 공격력 +12%</em></li><li class="tile card rv"><img src="img/pet4.webp" alt="" loading="lazy"><b>서리 족제비</b><span class="gr">영웅</span><em>치명타 확률 +5%</em></li><li class="tile card rv"><img src="img/pet5.webp" alt="" loading="lazy"><b>번개 다람쥐</b><span class="gr">전설</span><em>공격 속도 +15%<br>연타 확률 +5%</em></li><li class="tile card rv"><img src="img/pet6.webp" alt="" loading="lazy"><b>몽환 나비령</b><span class="gr">전설</span><em>회피 확률 +10%<br>무공 재사용 +8%</em></li><li class="tile card rv"><img src="img/pet7.webp" alt="" loading="lazy"><b>아기 천뢰백호</b><span class="gr">신화</span><em>우두머리 피해 +25%</em></li><li class="tile card rv"><img src="img/pet8.webp" alt="" loading="lazy"><b>아기 창해청룡</b><span class="gr">신화</span><em>무공 피해 +30%</em></li><li class="tile card rv"><img src="img/pet9.webp" alt="" loading="lazy"><b>아기 적염주작</b><span class="gr">불멸</span><em>주는 피해 +20%<br>회복 효율 +20%</em></li><li class="tile card rv"><img src="img/pet10.webp" alt="" loading="lazy"><b>태고 현무영수</b><span class="gr">불멸</span><em>받는 피해 -20%<br>반격 피해 +35%</em></li></ul>
+  </div>
+</section>
+
+<!-- 성물 -->
+<section class="panel" id="p-relics">
+  <div class="sec" data-wm="聖物">
+    <p class="kick">聖物 · 성물</p>
+    <h2>네 갈래의 성물</h2>
+    <p class="sub">벼락 · 불 · 달 · 범. 갈래마다 키워 주는 힘이 다릅니다.</p>
+    <ul class="tiles"><li class="fam rv"><b>벼락의 성물</b><span>공격 속도 · 치명타 · 연타</span></li><li class="tile card rv"><img src="img/rel1.webp" alt="" loading="lazy"><b>뇌운의 방울</b><span class="gr">흔함</span><em>연타 확률 +8%</em></li><li class="tile card rv"><img src="img/rel2.webp" alt="" loading="lazy"><b>벼락 맞은 대추나무 패</b><span class="gr">흔함</span><em>치명타 확률 +8%</em></li><li class="tile card rv"><img src="img/rel3.webp" alt="" loading="lazy"><b>천뢰의 북</b><span class="gr">드묾</span><em>일반 공격 피해 +20%</em></li><li class="tile card rv"><img src="img/rel4.webp" alt="" loading="lazy"><b>청뢰의 비녀</b><span class="gr">드묾</span><em>연타 특성이면 피해 +25%</em></li><li class="tile card rv"><img src="img/rel5.webp" alt="" loading="lazy"><b>태고 뇌신의 인장</b><span class="gr">태고</span><em>각성 중 공격 속도 +15%, 연타 확률 +10%</em></li><li class="fam rv"><b>불의 성물</b><span>무공 피해 · 우두머리</span></li><li class="tile card rv"><img src="img/rel6.webp" alt="" loading="lazy"><b>주작의 깃털</b><span class="gr">흔함</span><em>무공 피해 +20%</em></li><li class="tile card rv"><img src="img/rel7.webp" alt="" loading="lazy"><b>홍련 향로</b><span class="gr">흔함</span><em>무공 치명타 확률 +8%</em></li><li class="tile card rv"><img src="img/rel8.webp" alt="" loading="lazy"><b>화산의 심장석</b><span class="gr">드묾</span><em>우두머리 피해 +30%</em></li><li class="tile card rv"><img src="img/rel9.webp" alt="" loading="lazy"><b>염제의 등불</b><span class="gr">드묾</span><em>무공피해 특성이면 무공 재사용 +18%</em></li><li class="tile card rv"><img src="img/rel10.webp" alt="" loading="lazy"><b>태고 화신의 옥환</b><span class="gr">태고</span><em>각성 중 무공 피해 +30%, 무공 치명타 +10%</em></li><li class="fam rv"><b>달의 성물</b><span>회피 · 피해 감소 · 재사용</span></li><li class="tile card rv"><img src="img/rel11.webp" alt="" loading="lazy"><b>초승달 은거울</b><span class="gr">흔함</span><em>회피 확률 +10%</em></li><li class="tile card rv"><img src="img/rel12.webp" alt="" loading="lazy"><b>만년설의 옥병</b><span class="gr">흔함</span><em>받는 피해 -8%</em></li><li class="tile card rv"><img src="img/rel13.webp" alt="" loading="lazy"><b>몽환 나비 함</b><span class="gr">드묾</span><em>무공 재사용 +12%</em></li><li class="tile card rv"><img src="img/rel14.webp" alt="" loading="lazy"><b>흑월의 나침반</b><span class="gr">드묾</span><em>주는 피해 +12%</em></li><li class="tile card rv"><img src="img/rel15.webp" alt="" loading="lazy"><b>태고 월신의 여의주</b><span class="gr">태고</span><em>각성 중 무공 재사용 +20%, 회피 +8%</em></li><li class="fam rv"><b>범의 성물</b><span>반격 · 체력 · 회복</span></li><li class="tile card rv"><img src="img/rel16.webp" alt="" loading="lazy"><b>백호의 어금니</b><span class="gr">흔함</span><em>반격 피해 +35%</em></li><li class="tile card rv"><img src="img/rel17.webp" alt="" loading="lazy"><b>산군의 호패</b><span class="gr">흔함</span><em>반격 확률 +8%</em></li><li class="tile card rv"><img src="img/rel18.webp" alt="" loading="lazy"><b>청림의 대나무 피리</b><span class="gr">드묾</span><em>회복 효율 +30%</em></li><li class="tile card rv"><img src="img/rel19.webp" alt="" loading="lazy"><b>불굴의 쇠사슬</b><span class="gr">드묾</span><em>반격 특성이면 반격 +8%, 체력 +15%</em></li><li class="tile card rv"><img src="img/rel20.webp" alt="" loading="lazy"><b>태고 백호의 왕관</b><span class="gr">태고</span><em>각성 중 반격 +10%, 반격 피해 +30%</em></li></ul>
+  </div>
+  <div class="sec">
+    <p class="kick rv">背飾 · 등 장식</p>
+    <h2 class="rv">등에 두르는 장식</h2>
+    <p class="sub rv">관문마다 지역 보스를 쓰러뜨리면 얻고, 주는 피해를 올려 줍니다.</p>
+    <ul class="tiles"><li class="tile card rv"><img src="img/back0.webp" alt="" loading="lazy"><b>청죽 풍경</b><span class="gr">희귀</span><em>주는 피해 +4%<br>관문 10 지역 보스</em></li><li class="tile card rv"><img src="img/back1.webp" alt="" loading="lazy"><b>창해 수륜</b><span class="gr">희귀</span><em>주는 피해 +4%<br>관문 20 지역 보스</em></li><li class="tile card rv"><img src="img/back2.webp" alt="" loading="lazy"><b>염화 등롱</b><span class="gr">영웅</span><em>주는 피해 +8%<br>관문 30 지역 보스</em></li><li class="tile card rv"><img src="img/back3.webp" alt="" loading="lazy"><b>빙설 육화</b><span class="gr">영웅</span><em>주는 피해 +8%<br>관문 40 지역 보스</em></li><li class="tile card rv"><img src="img/back4.webp" alt="" loading="lazy"><b>뇌고</b><span class="gr">전설</span><em>주는 피해 +14%<br>관문 50 지역 보스</em></li><li class="tile card rv"><img src="img/back5.webp" alt="" loading="lazy"><b>몽환 흑월</b><span class="gr">전설</span><em>주는 피해 +14%<br>관문 60 지역 보스</em></li><li class="tile card rv"><img src="img/back6.webp" alt="" loading="lazy"><b>주작 광륜</b><span class="gr">신화</span><em>주는 피해 +24%<br>관문 90 지역 보스</em></li><li class="tile card rv"><img src="img/back7.webp" alt="" loading="lazy"><b>천뢰 용륜</b><span class="gr">불멸</span><em>주는 피해 +40%<br>관문 120 지역 보스</em></li></ul>
+  </div>
+</section>
+
+<!-- 즐길 거리 -->
+<section class="panel" id="p-play">
+  <div class="sec" data-wm="江湖">
+    <p class="kick">즐길 거리</p>
+    <h2>켜 두면 강해지고,<br>들어오면 더 강해진다</h2>
+    <ul class="sys"><li class="card rv"><img src="img/i_e_melee.webp" alt="" loading="lazy"><div><b>자동 전투</b><p>손대지 않아도 영웅이 달리며 한 판에 서른 마리씩 쓸어 낸다. 3·6·9판엔 정예 우두머리, 10판엔 장 우두머리.</p></div></li><li class="card rv"><img src="img/i_skill_ult.webp" alt="" loading="lazy"><div><b>각성과 궁극기</b><p>신화 영웅은 우두머리전에서 각성한다. 궁극기는 보스전마다 한 번, 화면을 가르는 한 방.</p></div></li><li class="card rv"><img src="img/i_d_forge.webp" alt="" loading="lazy"><div><b>제작</b><p>영철로 장비를 계속 뽑는다. 더 좋으면 착용, 나머지는 분해. 제작 단계가 오를수록 높은 등급이 나온다.</p></div></li><li class="card rv"><img src="img/i_e_summon.webp" alt="" loading="lazy"><div><b>소환 · 합성 · 초월</b><p>영웅·성물·영수를 소환하고, 같은 것을 합쳐 등급을 올린다. 신화는 초월할수록 겉모습이 화려해진다.</p></div></li><li class="card rv"><img src="img/i_d_tower.webp" alt="" loading="lazy"><div><b>통천탑 · 성장 시련</b><p>한 층씩 오르는 무한의 탑, 그리고 황금 광맥·단련의 화로·선조의 서고·신수의 제단.</p></div></li><li class="card rv"><img src="img/i_jade_0.webp" alt="" loading="lazy"><div><b>보패 · 영옥</b><p>팔괘 여덟 칸에 보패를 끼우고, 아홉 칸 옥판에 영옥을 박아 계열을 키운다.</p></div></li><li class="card rv"><img src="img/i_hr_bond.webp" alt="" loading="lazy"><div><b>인연 편성</b><p>지원 영웅 한두 명이 보스전에 난입해 궁극기로 거든다.</p></div></li><li class="card rv"><img src="img/i_m_sleep.webp" alt="" loading="lazy"><div><b>방치 수련</b><p>꺼 둔 동안에도 재화와 내공이 쌓인다. 다시 켜면 반가운 보상.</p></div></li><li class="card rv"><img src="img/i_e_arena.webp" alt="" loading="lazy"><div><b>문파 · 객잔 · 비무장</b><p>문파에 들어 함께 우두머리를 치고, 객잔에서 이야기 나누고, 비무장에서 겨룬다.</p></div></li></ul>
+  </div>
+  <div class="sec">
+    <p class="kick rv">함께 · 기간 행사</p>
+    <h2 class="rv">강호의 일정</h2>
+    <ul class="plays"><li class="card rv"><img src="img/bn_melee.webp" alt="" loading="lazy"><div><b>무림 대혼전</b><p>금·토·일에만 열린다. 갈수록 세지는 무리를 10분 버티며, 1분마다 기세 하나를 골라 강해진다</p></div></li><li class="card rv"><img src="img/bn_subjugate.webp" alt="" loading="lazy"><div><b>사신수 토벌령</b><p>문파원이 세계 우두머리에게 입힌 피해가 토벌 점수로 쌓여, 문파원 모두가 상자를 받는다</p></div></li><li class="card rv"><img src="img/bn_bigyeong.webp" alt="" loading="lazy"><div><b>비경 탐험</b><p>달마다 새로 펼쳐지는 비경. 하루 세 칸씩 나아가 한가운데의 큰 보물을 노린다</p></div></li><li class="card rv"><img src="img/bn_borrow.webp" alt="" loading="lazy"><div><b>협객 빌리기</b><p>다른 협객의 대표 영웅을 빌리면 우두머리전에 나서 가장 센 무공을 한 번 써 준다</p></div></li><li class="card rv"><img src="img/bn_jeong.webp" alt="" loading="lazy"><div><b>인연록</b><p>신화 영웅과 함께 우두머리를 쓰러뜨리면 정이 쌓이고, 단계마다 장면 한 장이 열린다</p></div></li><li class="card rv"><img src="img/bn_forge.webp" alt="" loading="lazy"><div><b>대장간 대목</b><p>제작이 넉넉해지는 기간 행사</p></div></li><li class="card rv"><img src="img/bn_lantern.webp" alt="" loading="lazy"><div><b>등불 축제</b><p>소환과 성장 시련으로 등불을 모아 상을 받는 기간 행사</p></div></li><li class="card rv"><img src="img/bn_pick.webp" alt="" loading="lazy"><div><b>영웅 강림</b><p>영웅 소환이 풍성해지는 기간 행사</p></div></li></ul>
+    <a class="btn rv" href="https://github.com/noelzina/hyeonwon/releases/tag/apk">안드로이드 설치 파일 받기 <small>무료</small></a>
+  </div>
+</section>
+</main>
+<div class="mtn" aria-hidden="true"></div>
+
+<footer class="foot">
+  <b>현원대륙</b>
+  <nav><a href="#world" data-tab="world">세계</a><a href="#heroes" data-tab="heroes">영웅</a><a href="#history" data-tab="history">연표</a><a href="#veins" data-tab="veins">영맥</a><a href="#beasts" data-tab="beasts">신수</a><a href="#relics" data-tab="relics">성물</a><a href="#play" data-tab="play">즐길 거리</a></nav>
+  <p>이 페이지는 배포 중인 안드로이드 판을 기준으로 씁니다.<br>글과 그림을 허락 없이 옮겨 쓰지 마세요.</p>
+</footer>
+<button class="totop" id="totop" aria-label="맨 위로">↑</button>
+
+<div class="sheet" id="sheet" aria-hidden="true"><div class="in" id="sheetIn"></div></div>
+
+<script id="people-data" type="application/json">{"m1":{"name":"소청뇌","hanja":"蘇靑雷","grade":"신화","el":"불","line":"폭풍","trait":"연타","weapon":"쌍검","aw":"천뢰화신","intro":"뇌운봉에서 벼락을 맞고도 살아난 아이. 누구보다 빨리 닿는 것만 믿는다. 구원대연합 천무본진의 기동타격을 맡은, 거침없는 쌍검객이다.","tagline":"뇌운봉에서 벼락을 맞고도 살아난 아이.","img":"img/m1.webp","imgAw":"img/m1_aw.webp","skills":[["전뢰섬",2],["뇌정란무",8],["낙뢰격",1],["분천기동",3],["뇌영참",3],["신전풍폭",5]],"awSkills":[["천선만뢰",5],["극뇌폭멸",12],["뇌화추락",1],["진포뇌전",5],["전뢰폭렬",1],["뇌공강세",5]],"ult":["폭풍격노 천뢰겁",5],"ties":[["m7","close","같이 뛰는 동생"],["m5","clash","느긋함을 못 참는다"]]},"m2":{"name":"염화연","hanja":"炎華蓮","grade":"신화","el":"불","line":"불","trait":"무공피해","weapon":"철선(쇠 부채)","aw":"주작강림","intro":"염화문의 젊은 문주. 문파를 지키려고 화산을 떠나지 못했다. 우아하게 웃으면서도 지는 것은 견디지 못한다.","tagline":"염화문의 젊은 문주.","img":"img/m2.webp","imgAw":"img/m2_aw.webp","skills":[["염풍선",3],["홍연지화",3],["화벽참",2],["염무선",6],["화연진",4],["염작강",3]],"awSkills":[["주작천무",8],["주작겁염",6],["염련참천",2],["멸진강세",6],["화안폭뢰",3],["천화주작진",6]],"ult":["천화강세 만겁홍련",8],"ties":[["m8","close","서로를 인정하는 맞수"],["m4","clash","물과 불"],["m3","clash","같은 화산, 다른 방식"]]},"m3":{"name":"적강아","hanja":"赤剛娥","grade":"신화","el":"불","line":"용암","trait":"반격","weapon":"대검","aw":"용암거신","intro":"화산 심장부를 지키던 수비대의 마지막 한 사람. 허공열이 열린 날 부대를 잃고 삼 년을 홀로 버텼다. 말이 적고, 뒤에 선 사람부터 생각한다.","tagline":"화산 심장부를 지키던 수비대의 마지막 한 사람.","img":"img/m3.webp","imgAw":"img/m3_aw.webp","skills":[["열암참",2],["화산붕",3],["암벽반",2],["용암선풍",4],["분화격",1],["지열폭",3]],"awSkills":[["거신참",3],["용암해일",5],["천붕추",1],["암갑반격",4],["화산굴기",6],["멸진대참",2]],"ult":["홍련지옥 거신강림",7],"ties":[["m2","clash","같은 화산, 다른 방식"],["m9","close","말없이 등을 맡긴다"],["m7","clash","그의 훈련이 너무 고되다"]]},"m4":{"name":"수려화","hanja":"水麗華","grade":"신화","el":"물","line":"물","trait":"연타","weapon":"연검","aw":"창해용후","intro":"동해 수중 누각의 무희. 싸움도 춤으로 여긴다. 억지로 막지 않고 흘려보내는, 장난기 많은 검객이다.","tagline":"동해 수중 누각의 무희.","img":"img/m4.webp","imgAw":"img/m4_aw.webp","skills":[["유수섬",3],["파랑연환",8],["수룡승",2],["와류참",5],["낙수격",3],["비류천",4]],"awSkills":[["창해섬",5],["노도만파",12],["용승천",3],["해류감",6],["심해포",4],["용녀낙파",6]],"ult":["창해용왕 만파귀일",10],"ties":[["m2","clash","물과 불"],["m6","close","함께 차를 마신다"]]},"m5":{"name":"설빙아","hanja":"雪氷兒","grade":"신화","el":"물","line":"얼음","trait":"무공피해","weapon":"영력 구슬","aw":"만년빙선","intro":"어려서 만년설산에 들어가 스승과 단둘이 수련한 도사. 세상일에 뜻이 없었으나, 설산이 공허에 물들자 산을 내려왔다. 냉정하고 고고하다.","tagline":"어려서 만년설산에 들어가 스승과 단둘이 수련한 도사.","img":"img/m5.webp","imgAw":"img/m5_aw.webp","skills":[["빙창사",3],["상화설",4],["빙각축",2],["설풍진",5],["한빙주",1],["낙설화",3]],"awSkills":[["빙선강",6],["만년설붕",8],["빙결천주",1],["한월각",3],["설화난무",6],["극한영역",5]],"ult":["만년빙선 천상설원",6],"ties":[["m1","clash","느긋함을 못 참는다"],["m8","close","뜻을 묻는 상대"]]},"m6":{"name":"몽환비","hanja":"夢幻妃","grade":"신화","el":"물","line":"신비","trait":"반격","weapon":"우산과 검","aw":"환몽선녀","intro":"영혼의 숲에서 나비와 함께 깨어났다. 자신이 사람인지 꿈인지 모른다. 상냥하지만 속을 알 수 없다.","tagline":"영혼의 숲에서 나비와 함께 깨어났다.","img":"img/m6.webp","imgAw":"img/m6_aw.webp","skills":[["접몽자",2],["화접연",4],["환영반",2],["몽륜선",4],["월하섬",3],["비접강",2]],"awSkills":[["몽접난비",6],["환월검무",8],["몽중반격",3],["접무천",5],["월영참",2],["환몽결계",6]],"ult":["환몽선계 만접귀향",8],"ties":[["m4","close","함께 차를 마신다"],["m9","clash","꿈과 어둠"]]},"m7":{"name":"윤가람","hanja":"","grade":"신화","el":"흙","line":"자연","trait":"연타","weapon":"권갑(주먹)","aw":"만상권후","intro":"정파 무관의 막내. 강해지는 것 자체가 즐겁고, 지면 바로 \"한 판 더\"를 외친다. 천무본진의 선봉이다.","tagline":"정파 무관의 막내.","img":"img/m7.webp","imgAw":"img/m7_aw.webp","skills":[["새순권",3],["잎새연타",10],["비취각",2],["선풍권",4],["꽃잎탄",2],["승룡권",3]],"awSkills":[["청림돌권",4],["만엽권우",14],["대지진각",1],["가람선각",4],["비취붕권",3],["천목승권",5]],"ult":["만상권후 만목귀종",12],"ties":[["m1","close","같이 뛰는 동생"],["m3","clash","그의 훈련이 너무 고되다"]]},"m8":{"name":"백광희","hanja":"白光姬","grade":"신화","el":"흙","line":"빛","trait":"무공피해","weapon":"장창","aw":"태양신녀","intro":"구원대연합을 만든 성녀. 흩어진 아홉을 모은 사람이다. 고결하고 단호하며, 지휘의 무게를 혼자 진다.","tagline":"구원대연합을 만든 성녀.","img":"img/m8.webp","imgAw":"img/m8_aw.webp","skills":[["일섬창",2],["광륜무",5],["성광추",1],["삼광천",3],["태양참",2],["서광천",4]],"awSkills":[["성창관일",4],["천광연창",10],["태양강림",1],["광륜천무",6],["일륜참",2],["성광우",6]],"ult":["태양신녀 천일강세",8],"ties":[["m2","close","서로를 인정하는 맞수"],["m5","close","뜻을 묻는 상대"],["m9","clash","빛과 그림자. 서로 필요하다는 것은 안다"]]},"m9":{"name":"야월영","hanja":"夜月影","grade":"신화","el":"흙","line":"어둠","trait":"반격","weapon":"태도","aw":"흑월검귀","intro":"허공열 너머를 다녀온 단 한 사람. 공허에 반쯤 물들어 그 힘으로 싸운다. 자기 힘이 신수의 것인지 공허의 것인지 모른다.","tagline":"허공열 너머를 다녀온 단 한 사람.","img":"img/m9.webp","imgAw":"img/m9_aw.webp","skills":[["월섬",1],["흑월난참",6],["야반",2],["삼일월",3],["암영참",2],["귀월",3]],"awSkills":[["흑월섬광",3],["귀검난무",10],["월식낙참",1],["저주반격",4],["흑야일도",1],["야천만월",6]],"ult":["흑월검귀 만월멸야",8],"ties":[["m3","close","말없이 등을 맡긴다"],["m6","clash","꿈과 어둠"],["m8","clash","빛과 그림자. 서로 필요하다는 것은 안다"]]},"g04_11":{"name":"뇌명화","hanja":"雷鳴花","grade":"전설","el":"불","line":"폭풍","trait":"연타","weapon":"뇌문 쌍검","intro":"뇌운봉의 수석 교두. 벼락 맞은 아이(소청뇌)를 데려와 쌍검을 쥐여 줬다. 제자가 자기보다 빨라진 것을 아직 인정하지 않는다.","voice":"번개는 두 번 치지 않아. 한 번이면 돼.","tagline":"뇌운봉의 수석 교두.","img":"img/u_g04_11.webp","ties":[]},"g04_12":{"name":"홍염무","hanja":"紅炎舞","grade":"전설","el":"불","line":"불","trait":"무공피해","weapon":"주작 깃 대철선","intro":"염화문의 부문주. 문주 자리를 두고 염화연과 겨뤄 졌다. 그 뒤로 누구보다 문주를 지키지만, 말로는 늘 깎아내린다.","voice":"무대가 좁네요. 넓혀 드릴까요?","tagline":"염화문의 부문주.","img":"img/u_g04_12.webp","ties":[]},"g04_13":{"name":"염강희","hanja":"炎剛姬","grade":"전설","el":"불","line":"용암","trait":"반격","weapon":"화산암 참마대검","intro":"화산 심장부의 수문장. 적강아와 같은 부대였다. 삼 년 동안 적강아가 죽은 줄 알았다.","voice":"앞은 내가 막는다. 뒤는 맡긴다.","tagline":"화산 심장부의 수문장.","img":"img/u_g04_13.webp","ties":[]},"g04_21":{"name":"창파월","hanja":"滄波月","grade":"전설","el":"물","line":"물","trait":"연타","weapon":"월영 연검","intro":"수중 누각의 수석 무희. 수려화에게 춤과 검을 함께 가르친 스승이다.","voice":"물은 다투지 않아. 그냥 이기지.","tagline":"수중 누각의 수석 무희.","img":"img/u_g04_21.webp","ties":[]},"g04_22":{"name":"설무선","hanja":"雪舞仙","grade":"전설","el":"물","line":"얼음","trait":"무공피해","weapon":"빙정 영주 3개","intro":"만년설산의 대사저. 설빙아와 같은 스승 밑에서 자랐다. 사매보다 한 철 늦게 산을 내려왔다.","voice":"사매가 걱정이 많아서 내가 왔다.","tagline":"만년설산의 대사저.","img":"img/u_g04_22.webp","ties":[]},"g04_23":{"name":"접몽향","hanja":"蝶夢香","grade":"전설","el":"물","line":"신비","trait":"반격","weapon":"호접 지우산과 세검","intro":"영혼의 숲의 길잡이. 깨어난 몽환비를 처음 찾아낸 사람이다.","voice":"길을 잃었나요? 저를 따라오세요.","tagline":"영혼의 숲의 길잡이.","img":"img/u_g04_23.webp","ties":[]},"g04_31":{"name":"청풍령","hanja":"靑風鈴","grade":"전설","el":"흙","line":"자연","trait":"연타","weapon":"청옥 호조 권갑","intro":"정파 무관의 사범. 윤가람과 매일 대련하며, 전적은 반반이라고 우긴다.","voice":"대련 상대가 필요하다며?","tagline":"정파 무관의 사범.","img":"img/u_g04_31.webp","ties":[]},"g04_32":{"name":"천양선","hanja":"天陽仙","grade":"전설","el":"흙","line":"빛","trait":"무공피해","weapon":"일륜 장창","intro":"천무본진의 창술 교관이자 백광희의 부관. 성녀가 혼자 지는 무게를 서류로라도 나누려 한다.","voice":"성녀님의 명입니다. 앞으로.","tagline":"천무본진의 창술 교관이자 백광희의 부관.","img":"img/u_g04_32.webp","ties":[]},"g04_33":{"name":"흑련영","hanja":"黑蓮影","grade":"전설","el":"흙","line":"어둠","trait":"반격","weapon":"묵련 태도","intro":"심연특공대의 척후. 야월영과 같은 유파의 사매다. 균열로 간 사형을 따라가지 못한 것을 지금도 후회한다.","voice":"…사형이 기다린다.","tagline":"심연특공대의 척후.","img":"img/u_g04_33.webp","ties":[]},"g03_11":{"name":"섬영","hanja":"閃影","grade":"영웅","el":"불","line":"폭풍","trait":"연타","weapon":"쌍구(갈고리 쌍검)","intro":"문파의 정예. 폭풍 계열의 무인으로, 쌍구(갈고리 쌍검)을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_11.webp","ties":[]},"g03_12":{"name":"화령","hanja":"火鈴","grade":"영웅","el":"불","line":"불","trait":"무공피해","weapon":"금방울 달린 철선","intro":"문파의 정예. 불 계열의 무인으로, 금방울 달린 철선을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_12.webp","ties":[]},"g03_13":{"name":"화암","hanja":"火岩","grade":"영웅","el":"불","line":"용암","trait":"반격","weapon":"용암 균열 대검","intro":"문파의 정예. 용암 계열의 무인으로, 용암 균열 대검을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_13.webp","ties":[]},"g03_21":{"name":"유란","hanja":"流蘭","grade":"영웅","el":"물","line":"물","trait":"연타","weapon":"쌍갈래 연검","intro":"문파의 정예. 물 계열의 무인으로, 쌍갈래 연검을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_21.webp","ties":[]},"g03_22":{"name":"한월","hanja":"寒月","grade":"영웅","el":"물","line":"얼음","trait":"무공피해","weapon":"큰 영주 2개","intro":"문파의 정예. 얼음 계열의 무인으로, 큰 영주 2개을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_22.webp","ties":[]},"g03_23":{"name":"환령","hanja":"幻鈴","grade":"영웅","el":"물","line":"신비","trait":"반격","weapon":"방울 달린 우산과 세검","intro":"문파의 정예. 신비 계열의 무인으로, 방울 달린 우산과 세검을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_23.webp","ties":[]},"g03_31":{"name":"녹주","hanja":"綠珠","grade":"영웅","el":"흙","line":"자연","trait":"연타","weapon":"비취 권갑","intro":"문파의 정예. 자연 계열의 무인으로, 비취 권갑을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_31.webp","ties":[]},"g03_32":{"name":"휘령","hanja":"輝玲","grade":"영웅","el":"흙","line":"빛","trait":"무공피해","weapon":"금장 장창","intro":"문파의 정예. 빛 계열의 무인으로, 금장 장창을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_32.webp","ties":[]},"g03_33":{"name":"월하","hanja":"月下","grade":"영웅","el":"흙","line":"어둠","trait":"반격","weapon":"보라 끈을 감은 태도","intro":"문파의 정예. 어둠 계열의 무인으로, 보라 끈을 감은 태도을 쓴다.","tagline":"문파의 정예","img":"img/u_g03_33.webp","ties":[]},"g02_11":{"name":"청전","hanja":"靑電","grade":"희귀","el":"불","line":"폭풍","trait":"연타","weapon":"쌍 호접도","intro":"정식 무인. 폭풍 계열의 무인으로, 쌍 호접도을 쓴다.","tagline":"정식 무인","img":"img/u_g02_11.webp","ties":[]},"g02_12":{"name":"주란","hanja":"朱蘭","grade":"희귀","el":"불","line":"불","trait":"무공피해","weapon":"깃털 부채","intro":"정식 무인. 불 계열의 무인으로, 깃털 부채을 쓴다.","tagline":"정식 무인","img":"img/u_g02_12.webp","ties":[]},"g02_13":{"name":"강옥","hanja":"剛玉","grade":"희귀","el":"불","line":"용암","trait":"반격","weapon":"톱니 대검","intro":"정식 무인. 용암 계열의 무인으로, 톱니 대검을 쓴다.","tagline":"정식 무인","img":"img/u_g02_13.webp","ties":[]},"g02_21":{"name":"해옥","hanja":"海玉","grade":"희귀","el":"물","line":"물","trait":"연타","weapon":"진주 장식 연검","intro":"정식 무인. 물 계열의 무인으로, 진주 장식 연검을 쓴다.","tagline":"정식 무인","img":"img/u_g02_21.webp","ties":[]},"g02_22":{"name":"빙옥","hanja":"氷玉","grade":"희귀","el":"물","line":"얼음","trait":"무공피해","weapon":"얼음 구슬 2개","intro":"정식 무인. 얼음 계열의 무인으로, 얼음 구슬 2개을 쓴다.","tagline":"정식 무인","img":"img/u_g02_22.webp","ties":[]},"g02_23":{"name":"몽접","hanja":"夢蝶","grade":"희귀","el":"물","line":"신비","trait":"반격","weapon":"나비 문양 우산과 세검","intro":"정식 무인. 신비 계열의 무인으로, 나비 문양 우산과 세검을 쓴다.","tagline":"정식 무인","img":"img/u_g02_23.webp","ties":[]},"g02_31":{"name":"취란","hanja":"翠蘭","grade":"희귀","el":"흙","line":"자연","trait":"연타","weapon":"대나무 마디 권갑","intro":"정식 무인. 자연 계열의 무인으로, 대나무 마디 권갑을 쓴다.","tagline":"정식 무인","img":"img/u_g02_31.webp","ties":[]},"g02_32":{"name":"명주","hanja":"明珠","grade":"희귀","el":"흙","line":"빛","trait":"무공피해","weapon":"십자창","intro":"정식 무인. 빛 계열의 무인으로, 십자창을 쓴다.","tagline":"정식 무인","img":"img/u_g02_32.webp","ties":[]},"g02_33":{"name":"암향","hanja":"暗香","grade":"희귀","el":"흙","line":"어둠","trait":"반격","weapon":"태도","intro":"정식 무인. 어둠 계열의 무인으로, 태도을 쓴다.","tagline":"정식 무인","img":"img/u_g02_33.webp","ties":[]},"g11_11":{"name":"운소","hanja":"雲霄","grade":"고급","el":"불","line":"폭풍","trait":"연타","weapon":"쌍 유엽 단도","intro":"문파의 문하생. 폭풍 계열의 무인으로, 쌍 유엽 단도을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_11.webp","ties":[]},"g11_12":{"name":"홍초","hanja":"紅綃","grade":"고급","el":"불","line":"불","trait":"무공피해","weapon":"쇠살 부채","intro":"문파의 문하생. 불 계열의 무인으로, 쇠살 부채을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_12.webp","ties":[]},"g11_13":{"name":"적암","hanja":"赤岩","grade":"고급","el":"불","line":"용암","trait":"반격","weapon":"넓적 대검","intro":"문파의 문하생. 용암 계열의 무인으로, 넓적 대검을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_13.webp","ties":[]},"g11_21":{"name":"은파","hanja":"銀波","grade":"고급","el":"물","line":"물","trait":"연타","weapon":"연검","intro":"문파의 문하생. 물 계열의 무인으로, 연검을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_21.webp","ties":[]},"g11_22":{"name":"상화","hanja":"霜花","grade":"고급","el":"물","line":"얼음","trait":"무공피해","weapon":"서리 문양 구슬 1개","intro":"문파의 문하생. 얼음 계열의 무인으로, 서리 문양 구슬 1개을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_22.webp","ties":[]},"g11_23":{"name":"자운","hanja":"紫雲","grade":"고급","el":"물","line":"신비","trait":"반격","weapon":"지우산과 단검","intro":"문파의 문하생. 신비 계열의 무인으로, 지우산과 단검을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_23.webp","ties":[]},"g11_31":{"name":"청엽","hanja":"靑葉","grade":"고급","el":"흙","line":"자연","trait":"연타","weapon":"가죽 권갑","intro":"문파의 문하생. 자연 계열의 무인으로, 가죽 권갑을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_31.webp","ties":[]},"g11_32":{"name":"금란","hanja":"金蘭","grade":"고급","el":"흙","line":"빛","trait":"무공피해","weapon":"철창","intro":"문파의 문하생. 빛 계열의 무인으로, 철창을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_32.webp","ties":[]},"g11_33":{"name":"흑연","hanja":"黑燕","grade":"고급","el":"흙","line":"어둠","trait":"반격","weapon":"짧은 태도","intro":"문파의 문하생. 어둠 계열의 무인으로, 짧은 태도을 쓴다.","tagline":"문파의 문하생","img":"img/u_g11_33.webp","ties":[]},"g01_11":{"name":"풍아","hanja":"風兒","grade":"일반","el":"불","line":"폭풍","trait":"연타","weapon":"무쇠 쌍단검","intro":"수련생과 마을 무인. 폭풍 계열의 무인으로, 무쇠 쌍단검을 쓴다.","tagline":"수련생과 마을 무인","img":"img/u_g01_11.webp","ties":[]},"g01_12":{"name":"연지","hanja":"燕脂","grade":"일반","el":"불","line":"불","trait":"무공피해","weapon":"대나무 접부채","intro":"수련생과 마을 무인. 불 계열의 무인으로, 대나무 접부채을 쓴다.","tagline":"수련생과 마을 무인","img":"img/u_g01_12.webp","ties":[]},"g01_13":{"name":"흑단","hanja":"黑丹","grade":"일반","el":"불","line":"용암","trait":"반격","weapon":"무쇠 대도","intro":"수련생과 마을 무인. 용암 계열의 무인으로, 무쇠 대도을 쓴다.","tagline":"수련생과 마을 무인","img":"img/u_g01_13.webp","ties":[]},"g01_21":{"name":"소류","hanja":"小流","grade":"일반","el":"물","line":"물","trait":"연타","weapon":"허리띠 연검","intro":"수련생과 마을 무인. 물 계열의 무인으로, 허리띠 연검을 쓴다. 새로 시작하면 가장 먼저 함께하는 첫 동료다.","tagline":"수련생과 마을 무인","img":"img/u_g01_21.webp","ties":[]},"g01_22":{"name":"소설","hanja":"小雪","grade":"일반","el":"물","line":"얼음","trait":"무공피해","weapon":"얼음 구슬 1개","intro":"수련생과 마을 무인. 얼음 계열의 무인으로, 얼음 구슬 1개을 쓴다.","tagline":"수련생과 마을 무인","img":"img/u_g01_22.webp","ties":[]},"g01_23":{"name":"노아","hanja":"露兒","grade":"일반","el":"물","line":"신비","trait":"반격","weapon":"종이우산과 송곳검","intro":"수련생과 마을 무인. 신비 계열의 무인으로, 종이우산과 송곳검을 쓴다.","tagline":"수련생과 마을 무인","img":"img/u_g01_23.webp","ties":[]},"g01_31":{"name":"소죽","hanja":"小竹","grade":"일반","el":"흙","line":"자연","trait":"연타","weapon":"붕대를 감은 주먹","intro":"수련생과 마을 무인. 자연 계열의 무인으로, 붕대를 감은 주먹을 쓴다.","tagline":"수련생과 마을 무인","img":"img/u_g01_31.webp","ties":[]},"g01_32":{"name":"효아","hanja":"曉兒","grade":"일반","el":"흙","line":"빛","trait":"무공피해","weapon":"나무 자루 창","intro":"수련생과 마을 무인. 빛 계열의 무인으로, 나무 자루 창을 쓴다.","tagline":"수련생과 마을 무인","img":"img/u_g01_32.webp","ties":[]},"g01_33":{"name":"소야","hanja":"小夜","grade":"일반","el":"흙","line":"어둠","trait":"반격","weapon":"무쇠 도와 나무 칼집","intro":"수련생과 마을 무인. 어둠 계열의 무인으로, 무쇠 도와 나무 칼집을 쓴다.","tagline":"수련생과 마을 무인","img":"img/u_g01_33.webp","ties":[]}}</script>
+<script>
+(function(){
+var P=JSON.parse(document.getElementById('people-data').textContent);
+var SC={'불':'bg2','물':'bg3','흙':'bg6'},EL={'불':'fire','물':'water','흙':'earth'};
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* 불티 */
+$$('.ashes').forEach(function(box){for(var i=0;i<+box.dataset.n;i++){var a=document.createElement('i');a.className='ash'+(i%4===0?' p':'');a.style.left=(Math.random()*100)+'%';a.style.setProperty('--dx',(Math.random()*80-40)+'px');a.style.animationDuration=(7+Math.random()*9)+'s';a.style.animationDelay=(-Math.random()*14)+'s';box.appendChild(a)}});
+
+/* 입장 */
+var gate=$('#gate');
+function enter(fast){
+  if(gate.classList.contains('out'))return;
+  try{sessionStorage.setItem('hw-in','1')}catch(e){}
+  document.body.classList.remove('lock');
+  if(fast){gate.classList.add('out');return}
+  gate.classList.add('go');setTimeout(function(){gate.classList.add('out')},650);
+}
+var seen=false;try{seen=sessionStorage.getItem('hw-in')}catch(e){}
+if(seen||(location.hash.length>1&&location.hash!=='#world')){gate.classList.add('out');document.body.classList.remove('lock')}
+$('#seal').onclick=function(){enter()};$('#enter').onclick=function(){enter()};$('#skip').onclick=function(){enter(true)};
+
+/* 탭 */
+var NAMES=['world','heroes','history','veins','beasts','relics','play'];
+function show(t,scroll){
+  if(NAMES.indexOf(t)<0)t='world';
+  $$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});
+  $$('#tabs button').forEach(function(b){var on=b.dataset.tab===t;b.classList.toggle('on',on);if(on){var n=$('#tabs');n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}});
+  if(scroll!==false)window.scrollTo(0,0);
+  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+  reveal();
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-tab]');
+  if(t){e.preventDefault();show(t.dataset.tab);return}
+  var c=e.target.closest('[data-p]');if(c){open(c.dataset.p);return}
+});
+
+/* 나타나기 */
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+function reveal(){$$('.panel.on .rv:not(.in)').forEach(function(el){io?io.observe(el):el.classList.add('in')})}
+show(location.hash.slice(1)||'world',false);
+
+/* 영웅 거르기 */
+var fg='',fe='';
+function filt(){
+  var n=0;$$('#grid .pc').forEach(function(c){var ok=(!fg||c.dataset.g===fg)&&(!fe||c.dataset.e===fe);c.hidden=!ok;if(ok)n++});
+  $('#cnt').textContent='기록 '+n+'명';
+}
+$('#fg').onclick=function(e){var b=e.target.closest('button');if(!b)return;fg=b.dataset.g;$$('#fg button').forEach(function(x){x.classList.toggle('on',x===b)});filt()};
+$('#fe').onclick=function(e){var b=e.target.closest('button');if(!b)return;fe=b.dataset.e;$$('#fe button').forEach(function(x){x.classList.toggle('on',x===b)});filt()};
+filt();
+
+/* 맨 위로 */
+var tt=$('#totop');window.addEventListener('scroll',function(){tt.classList.toggle('show',scrollY>900)},{passive:true});tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+
+/* 상세 */
+var sheet=$('#sheet'),box=$('#sheetIn');
+function sk(list){return '<div class="sk">'+list.map(function(s){return '<span>'+esc(s[0])+'<i>'+s[1]+'타</i></span>'}).join('')+'</div>'}
+function open(id){
+  var p=P[id];if(!p)return;var my=p.grade==='신화';
+  var h='<button class="x" aria-label="닫기">×</button>';
+  h+='<div class="stage" style="background-image:url(img/'+SC[p.el]+'.webp)"><img id="stImg" src="'+p.img+'" alt="'+esc(p.name)+'">';
+  if(my)h+='<div class="flip"><button class="on" data-v="b">기본</button><button data-v="a">각성 · '+esc(p.aw)+'</button></div>';
+  h+='</div><div class="info"><p class="tagl"><span class="g">'+esc(p.grade)+'</span><span class="el-'+EL[p.el]+'">'+esc(p.el)+' · '+esc(p.line)+'</span></p>';
+  h+='<h2>'+esc(p.name)+'</h2>'+(p.hanja?'<p class="hj">'+esc(p.hanja)+'</p>':'');
+  if(p.voice)h+='<p class="say">“'+esc(p.voice)+'”</p>';
+  h+='<dl class="card"><div><dt>영맥</dt><dd>'+esc(p.el)+'</dd></div><div><dt>계열</dt><dd>'+esc(p.line)+'</dd></div><div><dt>특성</dt><dd>'+esc(p.trait)+'</dd></div><div><dt>무기</dt><dd>'+esc(p.weapon)+'</dd></div>'+(my?'<div><dt>각성</dt><dd>'+esc(p.aw)+'</dd></div>':'')+'</dl>';
+  h+='<p class="intro">'+esc(p.intro)+'</p>';
+  if(my){h+='<h4>기본 무공</h4>'+sk(p.skills)+'<h4>각성 무공</h4>'+sk(p.awSkills)+'<div class="ult"><small>궁극기</small>'+esc(p.ult[0])+'</div>'}
+  if(p.ties&&p.ties.length){h+='<h4>인연</h4><ul class="ties">'+p.ties.map(function(t){var o=P[t[0]];return '<li data-p="'+t[0]+'"><span class="pair"><img src="'+o.img+'" alt=""></span><div><span class="nm">'+esc(o.name)+'</span><span class="k '+t[1]+'">'+(t[1]==='close'?'가까움':'부딪침')+'</span><p>'+esc(t[2])+'</p></div></li>'}).join('')+'</ul>'}
+  h+='</div>';
+  box.innerHTML=h;box.scrollTop=0;sheet.classList.add('on');sheet.setAttribute('aria-hidden','false');document.body.classList.add('lock');
+  var fl=$('.flip',box);if(fl)fl.onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('.flip button',box).forEach(function(x){x.classList.toggle('on',x===b)});var im=$('#stImg',box),n=im.cloneNode();n.src=b.dataset.v==='a'?p.imgAw:p.img;im.replaceWith(n)};
+}
+function close(){sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
+sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('.x'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>
