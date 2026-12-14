@@ -654,7 +654,7 @@ document.addEventListener('click',function(e){
 /* 나타나기 */
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
 function reveal(){$$('.panel.on .rv:not(.in)').forEach(function(el){io?io.observe(el):el.classList.add('in')})}
-show(location.hash.slice(1)||'world',false);
+var H0=location.hash;show(location.hash.slice(1)||'world',false);
 
 /* 영웅 거르기 */
 var fg='',fe='';
@@ -685,7 +685,7 @@ rb.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!
 rb.addEventListener('scroll',function(){var m=rb.scrollHeight-rb.clientHeight;$('#rPage').textContent=m>0?Math.round(rb.scrollTop/m*100)+'%':''},{passive:true});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ep]');if(b)readEp(+b.dataset.ep)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rd.classList.contains('on'))closeEp()});
-(function(){var m=location.hash.match(/^#toon-(\d+)$/);if(m){show('toon',false);T.forEach(function(e,i){if(e.n===+m[1])readEp(i)})}})();
+(function(){var m=H0.match(/^#toon-(\d+)$/);if(m){show('toon',false);T.forEach(function(e,i){if(e.n===+m[1])readEp(i)})}})();
 
 /* 상세 */
 var sheet=$('#sheet'),box=$('#sheetIn');
